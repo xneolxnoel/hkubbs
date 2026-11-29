@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>想看bt程序？我多得是 - Run Run Shaw Building</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/site/favicon.ico">
+</head>
+<body>
+<header class="top"><div class="wrap topbar"><a class="logo" href="../index.html"><img src="../assets/img/site/mainlogo.gif" alt="港大论坛" width="170" height="60"></a><div class="brand"><h1>港大论坛 <small>存档</small></h1><p>2004 – 2005 · LeoBBS X · 只读</p></div><nav class="main"><a href="../index.html">首页</a><a href="../search.html">搜索</a><a href="../about.html">关于存档</a></nav></div></header>
+<div class="wrap">
+
+<div class="crumb"><a href="../index.html">港大论坛</a> → <a href="../index.html#c1">HKU</a> → <a href="../f4/index.html">Run Run Shaw Building</a> → <b>想看bt程序？我多得是</b></div><div class="tobar"><h2 data-pagefind-meta="title">想看bt程序？我多得是</h2><span data-pagefind-meta="作者">kanex</span><span class="tags"></span><span class="meta">浏览: 284 · 回复: 16</span></div><div class="tools"><span>本页 17 篇 · 全主题 17 篇</span></div><div data-pagefind-body><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#1 楼主</span><span>2004/06/11 01:01pm</span></div><div class="pc">#include &lt;X11/Xlib.h&gt;<br>
+#include &lt;unistd.h&gt;<br>
+typedef long O; typedef struct                    { O b,f,u,s,c,a,t,e,d; } C;<br>
+Display *d; Window w; GC g; XEvent e;<br>
+char Q[] = &quot;Level %d   Score %d&quot;, m[222];<br>
+#define N(r) (random()%(r))<br>
+#define U I[n++]=L[n]=l; n%=222<br>
+#define K c=-l.u; l=I[i]; l.t=0; c+=l.u<br>
+#define E l.e--&amp;&amp;!--L[l.e].d&amp;&amp;(L[l.e].t=3)<br>
+#define M(a,e,i,o) a[0]=e,(a[1]=i)&amp;&amp;XFillPolygon(d,w,g,(void*)a,o,1,1)<br>
+#define F return<br>
+#define R while(<br>
+#define Y if(l.t<br>
+<br>
+<br>
+                      O p                                           ,B,<br>
+                   D,A=6,Z                                         ,S=0,v=<br>
+                0,n=0,W=400                                       ,H=300,a[7]<br>
+              ={ 33,99, 165,                                     231,297,363} ;<br>
+            XGCValues G={ 6,0                                   ,~0L,0,1} ; short<br>
+           T[]={ 0,300,-20,0,4                                 ,-20,4,10,4,-5,4,5,<br>
+         4,-20,4,20,4,-5,4,5,4,                               -10,4,20},b[]={ 0,0,4,<br>
+        0,-4,4,-4,-4,4,-4,4,4} ;                             C L[222],I[222];dC(O x){<br>
+       M(T,a[x],H,12); } Ne(C l,O                           s) { l.f=l.a=1; l.b=l.u=s;<br>
+      l.t=16; l.e=0; U; } nL(O t,O                         a,O b,O x,O y,O s,O p){ C l;<br>
+     l.d=0; l.f=s; l.t=t; y-=l.c=b;                       l.e=t==2?x:p; x-=l.s=a;s=(x|1)<br>
+    %2*x; t=(y|1)%2*y; l.u=(a=s&gt;t?s:                     t)&gt;&gt;9;l.a=(x&lt;&lt;9)/a;l.b=(y&lt;&lt;9)/a;<br>
+   U; } di(C I){ O p,q,r,s,i=222;C l;                   B=D=0; R i--){ l=L[i]; Y&gt;7){ p=I.s<br>
+  -l.s&gt;&gt;9; q=I.c-l.c&gt;&gt;9; r=l.t==8?l.b:                 l.a; s=p*p+q*q; if(s&lt;r*r||I.t==2&amp;&amp;s&lt;<br>
+  26) F S+=10; s=(20&lt;&lt;9)/(s|1); B+=p*s;               D+=q*s; }} F 0; } hi(O x,O d){ O i=A;<br>
+ R i--&amp;&amp;(x&lt;a[i]-d||x&gt;a[i]+d)); F i; }      dL(){ O      c,r=0, i=222,h; C l; R i--){ l=L[i];<br>
+ Y){ r++;c=l.f; Y==3){c=l.u; l.t=0;     E; }R c--){--     l.u;h=l.c&gt;&gt;9; Y&gt;7){XDrawArc(d,w,g,<br>
+(l.s&gt;&gt;9)-++l.a,h-l.a,l.a*2,l.a*2,0   ,90&lt;&lt;8); if(!l.u){    I[i].t-=8; l=I[i]; } } else Y==2)M<br>
+(b,l.s&gt;&gt;9,h,6); else XDrawPoint(d    ,w,g,(l.s+=l.a)&gt;&gt;9,    h=(l.c+=l.b)&gt;&gt;9); Y==4&amp;&amp;!l.u){ Ne<br>
+(l,20); K; } Y&amp;&amp;l.t&lt;3&amp;&amp;(di(l)||h&gt;    H)){ if(h&gt;H&amp;&amp;(c=hi(    l.s&gt;&gt;9,25))&gt;=0){ dC(c); a[c]=a[--<br>
+A]; }Ne(l,30); Y==1){ E;K; } else    c=l.t=0;} Y==1&amp;&amp;h&lt;H    -75&amp;&amp;!N(p*77)){ do{ nL(1,l.s,l.c,<br>
+                                      N(W&lt;&lt;9),H&lt;&lt;9,1,i+<br>
+                                        1); I[i].d++;<br>
+                                           }R N(3)<br>
+<br>
+                                        );         K;<br>
+                                       l.u=c; c=0; } Y<br>
+                                      ==2){ l.s+=l.a+B;<br>
+                                     l.a= (l.e-l.s)/((H+<br>
+                                    20-h)|1); l.c+=l.b+D;<br>
+                                   M(b,l.s&gt;&gt;9,l.c&gt;&gt;9,6); }<br>
+                                  } L[i]=l; } } F r; } J(){<br>
+                                 R A) { XFlush(d); v&amp;&amp;sleep(<br>
+                                3); Z=++v*10; p=50-v; v%2&amp;&amp;hi<br>
+                               ((a[A]=N(W-50)+25),50)&lt;0 &amp;&amp;A++;<br>
+                      XClearWindow (d,w); for(B=0; B&lt;A;<br>
+                             dC(B++)); R Z|dL()){ Z&amp;&amp;!N(p)&amp;&amp;(Z--<br>
+                            ,nL(1+!N(p),N(W&lt;&lt;9), 0,N(W&lt;&lt;9),H&lt;&lt;9,1<br>
+                           ,0)); usleep(p*200); XCheckMaskEvent(d,<br>
+                          4,&amp;e)&amp;&amp;A&amp;&amp;--S&amp;&amp;nL(4,a[N(A)]&lt;&lt;9,H-10&lt;&lt;9,e.<br>
+                         xbutton.x&lt;&lt;9,e.xbutton.y&lt;&lt;9,5,0);}S+=A*100;<br>
+                             B=sprintf(m,Q,v,S); XDrawString(d,w<br>
+                                     ,g,W/3,H/2,m,B); } }<br>
+<br>
+main ()<br>
+{<br>
+O i=2;<br>
+d=XOpenDisplay(0);<br>
+w=RootWindow(d,0);<br>
+R i--) XMapWindow(d,w=XCreateSimpleWindow(d,w,0,0,W,H,0,0,0));<br>
+XSelectInput(d,w,4|1&lt;&lt;15);<br>
+XMaskEvent(d,1&lt;&lt;15,&amp;e);<br>
+g=XCreateGC(d,w,829,&amp;G);<br>
+srandom(time(0));<br>
+J();<br>
+puts(m);<br>
+}<br>
+<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#2 楼</span><span>2004/06/11 01:01pm</span></div><div class="pc">#define D  define<br>
+#define   U undef<br>
+#define     n   #<br>
+<br>
+<br>
+#undef  __FILE__<br>
+  n U   __FILE__<br>
+  n D f __FILE__<br>
+  n D N endif<br>
+  n D p e(prg)<br>
+  n D   e(x)  #x<br>
+  n D q       #<br>
+  n D o E     #F<br>
+  n D E Q(<br>
+  n D G   x,y,z)<br>
+  n D H E   y,z)<br>
+  n D F       ,)<br>
+  n D g o else<br>
+  n D d o D<br>
+  n D u o U<br>
+  n D w E o F D<br>
+#ifdef      prg<br>
+<br>
+<br>
+<br>
+#ifndef   tape<br>
+n include p<br>
+n ifndef  tape<br>
+n D       tape O<br>
+n endif<br>
+#endif<br>
+n D O Z(O,<br>
+n D I Z(I,<br>
+q D i     tape<br>
+n U O<br>
+n U I<br>
+n D O         ,)<br>
+n D I         ,)<br>
+q D v     tape<br>
+n U O<br>
+n U I<br>
+#undef    tape<br>
+  n U     tape<br>
+  q U     tape<br>
+#endif /* tape */<br>
+<br>
+<br>
+q  ifndef  P<br>
+q D H y ## z<br>
+#ifdef   prg<br>
+d c 0    &amp; 0<br>
+d R i    W v<br>
+d   B           Initializing...<br>
+d   L    V   /* the turing    */<br>
+d   M    Y(O)/* state to      */<br>
+d S(x)   T(O,1, start       ##x)<br>
+#else<br>
+d c 0<br>
+#endif<br>
+q   D    P P<br>
+q        include f<br>
+q U Q<br>
+q   D    H H <br>
+q   N<br>
+q U f<br>
+o        ifndef P<br>
+E   #    D H y ## z F <br>
+d O 3<br>
+d I 3<br>
+d x 3<br>
+o        if c+2<br>
+E o F    include &lt;stdio.h&gt;<br>
+<br>
+<br>
+int main() {<br>
+  return 2+c|!<br>
+  printf<br>
+  (<br>
+    d y &quot;\n&quot;<br>
+    d z &quot;..&quot;<br>
+    d j &quot; &quot;<br>
+    d P &quot;*&quot;<br>
+    d k &quot; &quot;<br>
+    o if c<br>
+    w Y(Z) #Z<br>
+    &quot;Un&quot;<br>
+    &quot;define&quot;<br>
+    &quot;d state &quot;<br>
+    Y(B) y y<br>
+&quot;Tape:&quot;<br>
+    o elif !c<br>
+&quot;Usage:&quot;<br>
+    d M 0<br>
+    &quot; prg=myprg.turing &quot;<br>
+    d L ,<br>
+    d R ,<br>
+    &quot;[&quot;<br>
+      &quot;tape=&quot;<br>
+      &quot;\&quot;&quot;<br>
+      &quot;O I O...&quot;<br>
+      &quot;\&quot;&quot;<br>
+    &quot;]&quot;<br>
+    g<br>
+    &quot;Final &quot;<br>
+&quot;tape:&quot;<br>
+    o N<br>
+    u O<br>
+    u I<br>
+    d O &quot;O&quot;<br>
+    d I &quot;I&quot;<br>
+    g<br>
+    d j     _<br>
+    d z    ...<br>
+    d k     ~<br>
+<br>
+/*StarBox*/<br>
+/*********/<br>
+     d P *<br>
+     d y *<br>
+   E E /,*) F <br>
+         *<br>
+         * State: B<br>
+/*********/<br>
+<br>
+    u O<br>
+    u I<br>
+    o N<br>
+    u x<br>
+    u a<br>
+    u c<br>
+    u B<br>
+    o   ifdef s<br>
+  d J s<br>
+  d A l<br>
+  d B m<br>
+  d C r<br>
+  d t K<br>
+  d a L<br>
+  d b M<br>
+  d c R<br>
+    g<br>
+  d J S<br>
+  d A L<br>
+  d B M<br>
+  d C R<br>
+  d T K<br>
+  d a l<br>
+  d b m<br>
+  d c r<br>
+    o N<br>
+      y<br>
+<br>
+<br>
+  /*Triangles*/<br>
+  d  V j j j j<br>
+  d W j j j j<br>
+  d X(G  y j<br>
+  d Z(G j y<br>
+  d Y(x) P<br>
+  y A B C<br>
+  u    X<br>
+  u   Y<br>
+  u  Z<br>
+  u V<br>
+  u W<br>
+<br>
+  d X(G    y x<br>
+  d Z(G   x y<br>
+  d V z  O O<br>
+  d W O O z<br>
+  d Y(x) x<br>
+  y A B C<br>
+  u    X<br>
+  u   Y<br>
+  u  Z<br>
+  u V<br>
+  u W<br>
+<br>
+  d  V k k k k<br>
+  d W k k k k<br>
+  d X(G  y k<br>
+  d Z(G k y<br>
+  d Y(x) P<br>
+  y A B C<br>
+  u    X<br>
+  u   Y<br>
+  u  Z<br>
+  u V<br>
+  u W<br>
+         y<br>
+        u j<br>
+       u   k<br>
+      u     z<br>
+     u       P<br>
+    u         y<br>
+   u           O<br>
+  /*EndOfTriang*/<br>
+<br>
+<br>
+               /* Rain  */<br>
+  o ifndef I  /*/*/ /*/*/<br>
+       /*/*/*/*/*/ /*/*/<br>
+  E E /*/*/*/*/*/,/) F <br>
+  d   K(G  /*/*/     y<br>
+  o  if J(x)<br>
+  u   K<br>
+  d   K(G x<br>
+  w a X(J(x),A       F <br>
+  u   K<br>
+  d   Z(G x<br>
+  d   W   O<br>
+  w b Y(C)<br>
+  d P C<br>
+  u   Z<br>
+  o U W<br>
+<br>
+<br>
+  d Z(G z ## y<br>
+  w c        C<br>
+  u          Z<br>
+  g               /* &lt;- exit */<br>
+  u          K<br>
+  d X(G z ## y<br>
+<br>
+<br>
+  w a A<br>
+  u   X<br>
+  d   X(G x<br>
+  d V O<br>
+  w b Y(A)<br>
+  d P A<br>
+  u   X<br>
+  u   V<br>
+  d   K(G x<br>
+  w c Z(J(x),C F <br>
+  u   K<br>
+  o   N<br>
+  u   a<br>
+  u   b<br>
+  o U c<br>
+<br>
+<br>
+  d X(G  J(_ ## x)<br>
+  d V    J(_O)<br>
+  d Z(G  J(_ ## x)<br>
+  d W    J(_O)<br>
+  d Y(x) J(_ ## x)<br>
+<br>
+<br>
+  o ifdef s<br>
+  u       t<br>
+  d   t(G z<br>
+  d j S(x)<br>
+  d k T<br>
+<br>
+  g<br>
+  u T<br>
+d T(G z<br>
+  d j s(x)<br>
+  d k t<br>
+  o N<br>
+  u          tape<br>
+  o include  p<br>
+  u          tape<br>
+  d stop_O   x<br>
+  d stop_I   x<br>
+  w a(P)     O&amp;I&amp;x<br>
+<br>
+<br>
+  d O        0<br>
+  d I        0<br>
+  d x        0<br>
+  w c a(P)<br>
+  u          O<br>
+  u          I<br>
+  u          x<br>
+  d   left   0<br>
+  d   right  1<br>
+  w j k(P ## x)<br>
+  u   P<br>
+  u   left<br>
+  u   right<br>
+  u   stop_O<br>
+  u   stop_I<br>
+<br>
+<br>
+  u Y<br>
+  o U         X<br>
+  u V<br>
+  u Z<br>
+  o U         W<br>
+  u A<br>
+  u B<br>
+  o U         C<br>
+  u j<br>
+  u k<br>
+  w B         J   (.)<br>
+  u J<br>
+  u t<br>
+  o U         T<br>
+<br>
+<br>
+    /*Codeblk*/<br>
+    o  D   P  P<br>
+    o include f<br>
+    E n  U  Q F <br>
+    E n D H H F <br>
+<br>
+<br>
+              g<br>
+  );<br>
+}<br>
+w P           x<br>
+o N<br>
+o N<br>
+o U           f<br>
+u l<br>
+u L<br>
+o U           m<br>
+u M<br>
+u r<br>
+o U           R<br>
+u S<br>
+u s<br>
+o U           B<br>
+u a<br>
+u c<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#3 楼</span><span>2004/06/11 01:03pm</span></div><div class="pc">#define A B.<br>
+#define C if( <br>
+#define D &gt;&gt;E&amp;1<br>
+#define F return<br>
+#define G typedef<br>
+#define H printf( I(<br>
+#define J(E,K) for(E=K; E--; )<br>
+#define L(M) =N(O.M)+3*N(O.M&amp;O.P),<br>
+G<br>
+int<br>
+Q;<br>
+G<br>
+unsigned<br>
+R;<br>
+G<br>
+struct<br>
+{<br>
+Q<br>
+N,<br>
+S,<br>
+P,<br>
+T,<br>
+U,<br>
+V;<br>
+}<br>
+W;<br>
+R<br>
+_;<br>
+R<br>
+N(<br>
+R<br>
+X)<br>
+{<br>
+R<br>
+Y=<br>
+2,<br>
+Z;<br>
+for<br>
+(;<br>
+ Y<br>
+;<br>
+Y*=<br>
+Y)<br>
+{<br>
+Z=<br>
+-1<br>
+/-<br>
+~Y<br>
+;<br>
+X=<br>
+(X<br>
+/Y<br>
+&amp;Z<br>
+)+<br>
+(X<br>
+&amp;Z<br>
+)*<br>
+(Y<br>
+*_<br>
+-~-<br>
+_)<br>
+;<br>
+}<br>
+F<br>
+X;<br>
+}<br>
+W<br>
+S(<br>
+W<br>
+a)<br>
+{<br>
+W<br>
+B;<br>
+_=<br>
+1;<br>
+A<br>
+N=<br>
+N(<br>
+a.<br>
+S)<br>
+;<br>
+A<br>
+S=<br>
+N(<br>
+a.<br>
+N)<br>
+;<br>
+A<br>
+P=<br>
+N(<br>
+a.<br>
+P)<br>
+;<br>
+A<br>
+U=<br>
+-1<br>
+&lt;&lt;<br>
+30<br>
+;<br>
+A<br>
+V=<br>
+-a<br>
+.U<br>
+;<br>
+F<br>
+B;<br>
+}<br>
+Q<br>
+P(<br>
+Q<br>
+Y,<br>
+Q<br>
+b,<br>
+R<br>
+c)<br>
+{<br>
+Q<br>
+E=<br>
+Y+<br>
+(b<br>
++8<br>
+)%<br>
+10<br>
+-5<br>
++Y<br>
+/4<br>
+%2<br>
+&amp;31<br>
+;<br>
+F<br>
+c<br>
+D||<br>
+Y/<br>
+4-<br>
+E/<br>
+4-<br>
+~-<br>
+(b<br>
+&amp;2<br>
+)?<br>
+-1<br>
+:E<br>
+;<br>
+}<br>
+Q<br>
+T(<br>
+W<br>
+B,<br>
+Q<br>
+a,<br>
+Q<br>
+b)<br>
+{<br>
+Q<br>
+E=<br>
+P(<br>
+a,<br>
+b,<br>
+A<br>
+N)<br>
+;<br>
+F~<br>
+E?<br>
+A<br>
+S<br>
+D?<br>
+~P<br>
+(E<br>
+,b<br>
+,A<br>
+S|<br>
+A<br>
+N)<br>
+?128<br>
+|b<br>
+*32<br>
+|a<br>
+:-<br>
+1:<br>
+b*<br>
+32<br>
+|a<br>
+:E<br>
+;<br>
+}<br>
+Q<br>
+U(<br>
+W<br>
+B,<br>
+R<br>
+c,<br>
+Q<br>
+Y)<br>
+{<br>
+Q<br>
+E,<br>
+b;<br>
+J(<br>
+E,<br>
+32<br>
+)C<br>
+(A<br>
+N&amp;<br>
+c)<br>
+D)<br>
+J(<br>
+b,<br>
+2&lt;&lt;<br>
+(A<br>
+P<br>
+D)<br>
+)C<br>
+T(<br>
+B,<br>
+E,<br>
+b)<br>
+&gt;=<br>
+Y&lt;&lt;<br>
+7)<br>
+F<br>
+1;<br>
+F<br>
+0;<br>
+}<br>
+W<br>
+V(<br>
+W<br>
+B,<br>
+Q<br>
+Z)<br>
+{<br>
+R<br>
+E=<br>
+Z&amp;<br>
+31<br>
+,b<br>
+=Z<br>
+/32<br>
+&amp;3<br>
+,Y<br>
+=A<br>
+T=<br>
+P(<br>
+E,<br>
+b,<br>
+0)<br>
+,K<br>
+=1<br>
+&lt;&lt;<br>
+Y;<br>
+A<br>
+N|=<br>
+K;<br>
+A<br>
+P&amp;=<br>
+~K<br>
+;<br>
+A<br>
+P|=<br>
+(A<br>
+P<br>
+D)<br>
+&lt;&lt;<br>
+Y;<br>
+_=<br>
+A<br>
+S<br>
+D&amp;&amp;<br>
+U(<br>
+B,<br>
+K,<br>
+1)<br>
+;<br>
+A<br>
+P|=<br>
+K&amp;-<br>
+1&lt;&lt;<br>
+28<br>
+;<br>
+A<br>
+N&amp;=<br>
+E=<br>
+~(<br>
+1&lt;&lt;<br>
+E)<br>
+;<br>
+A<br>
+P&amp;=<br>
+E;<br>
+A<br>
+S&amp;=<br>
+E;<br>
+F<br>
+Z&gt;&gt;<br>
+7?<br>
+V(<br>
+B,<br>
+b&lt;&lt;<br>
+5|<br>
+Y)<br>
+:B<br>
+;<br>
+}<br>
+W<br>
+d(<br>
+W<br>
+B,<br>
+Q<br>
+b)<br>
+;<br>
+R<br>
+e;<br>
+W<br>
+f(<br>
+W<br>
+B,<br>
+Q<br>
+E,<br>
+Q<br>
+b,<br>
+Q<br>
+g)<br>
+{<br>
+Q<br>
+h,<br>
+i=<br>
+0,<br>
+I,<br>
+j,<br>
+K,<br>
+k,<br>
+Z,<br>
+Y;<br>
+J(<br>
+h,<br>
+2&lt;&lt;<br>
+(A<br>
+P<br>
+D)<br>
+){<br>
+j=<br>
+T(<br>
+B,<br>
+E,<br>
+h)<br>
+;<br>
+C~<br>
+j&amp;&amp;<br>
+j&gt;&gt;<br>
+7!=<br>
+!~<br>
+g)<br>
+{<br>
+++<br>
+i;<br>
+C<br>
+A<br>
+U&lt;=<br>
+A<br>
+V)<br>
+{<br>
+W<br>
+O;<br>
+O=<br>
+V(<br>
+B,<br>
+j)<br>
+;<br>
+K=<br>
+g&lt;<br>
+0?<br>
+j:<br>
+g;<br>
+++<br>
+e;<br>
+I=<br>
+_?<br>
+f(<br>
+O,<br>
+O.<br>
+T,<br>
+b,<br>
+K)<br>
+.U<br>
+<img class="em" src="../assets/img/emoticons/sad.gif" alt=":(" width="19" height="19"><br>
+Y=<br>
+b+<br>
+U(<br>
+O=<br>
+S(<br>
+O)<br>
+,-<br>
+1,<br>
+1)<br>
+)?<br>
+-(<br>
+d(<br>
+O,<br>
+~-<br>
+Y)<br>
+.U<br>
+):<br>
+(_<br>
+=0<br>
+,Z<br>
+L(<br>
+N)<br>
+k<br>
+L(<br>
+S)<br>
+(k<br>
+-Z<br>
+&lt;&lt;<br>
+ 24<br>
+)/<br>
+(k<br>
++Z<br>
+)+<br>
+(short<br>
+)rand<br>
+()<br>
+);<br>
+C<br>
+I&gt;=<br>
+A<br>
+U)<br>
+{<br>
+A<br>
+U=<br>
+I;<br>
+A<br>
+T=<br>
+K;<br>
+}<br>
+}<br>
+}<br>
+}<br>
+_=<br>
+i;<br>
+F<br>
+B;<br>
+}<br>
+W<br>
+d(<br>
+W<br>
+B,<br>
+Q<br>
+b)<br>
+{<br>
+Q<br>
+E=<br>
+32<br>
+,Y<br>
+=<br>
+~U<br>
+(B<br>
+,-<br>
+1,<br>
+1)<br>
+;<br>
+for<br>
+(;<br>
+E--<br>
+&amp;&amp;<br>
+A<br>
+U&lt;=<br>
+A<br>
+V;<br>
+)C<br>
+A<br>
+N<br>
+D)<br>
+{<br>
+B=<br>
+f(<br>
+B,<br>
+E,<br>
+b,<br>
+Y)<br>
+;<br>
+}<br>
+F<br>
+B;<br>
+}<br>
+char<br>
+l[<br>
+4095<br>
+],<br>
+*O<br>
+=l<br>
+,*<br>
+b;<br>
+char<br>
+*I<br>
+(char<br>
+*X<br>
+){<br>
+Q<br>
+Z=<br>
+1,<br>
+W=<br>
+0,<br>
+E,<br>
+M=<br>
+0,<br>
+B;<br>
+b=<br>
+O;<br>
+for<br>
+(;<br>
+ E<br>
+=<br>
+*X<br>
+++<br>
+;<br>
+){<br>
+E=<br>
+E%<br>
+65<br>
+%6<br>
+^2<br>
+;<br>
+M+=<br>
+B=<br>
+Z+<br>
+1+<br>
+E/<br>
+4;<br>
+W=<br>
+W&lt;&lt;<br>
+B^<br>
+E;<br>
+Z=<br>
+E&lt;<br>
+2;<br>
+J(<br>
+E,<br>
+M/<br>
+7)<br>
+{<br>
+M%=<br>
+7;<br>
+W^=<br>
+(*<br>
+O++=<br>
+W&gt;&gt;<br>
+M)<br>
+&lt;&lt;<br>
+M;<br>
+}<br>
+}<br>
+*O<br>
+++=<br>
+0;<br>
+F<br>
+b;<br>
+}<br>
+Q<br>
+main<br>
+()<br>
+{<br>
+Q<br>
+K,<br>
+Y,<br>
+E,<br>
+m,<br>
+n,<br>
+o=<br>
+4,<br>
+g,<br>
+b,<br>
+Z;<br>
+W<br>
+B;<br>
+srand<br>
+(clock<br>
+()<br>
+);<br>
+A<br>
+S=<br>
+(A<br>
+N=<br>
+4095<br>
+)&lt;&lt;<br>
+20<br>
+;<br>
+A<br>
+P=<br>
+0;<br>
+for<br>
+(;<br>
+;<br>
+){<br>
+J(<br>
+K,<br>
+<img class="em" src="../assets/img/emoticons/smile.gif" alt="8)" width="19" height="19"><br>
+{<br>
+J(<br>
+Y,<br>
+<img class="em" src="../assets/img/emoticons/smile.gif" alt="8)" width="19" height="19"><br>
+{<br>
+E=<br>
+K*<br>
+4+<br>
+Y/<br>
+2;<br>
+H&quot;       }{ }&quot;<br>
+)+<br>
+(K<br>
+^Y<br>
+^1<br>
+)%<br>
+2*<br>
+2,<br>
+&quot;.xoXO&quot;<br>
+[(<br>
+A<br>
+P<br>
+D)<br>
+*2<br>
++(<br>
+A<br>
+S<br>
+D)<br>
+*2<br>
++(<br>
+A<br>
+N<br>
+D)<br>
+])<br>
+;<br>
+}<br>
+H&quot;   } }} }} }   &quot;<br>
+),<br>
+-~<br>
+E)<br>
+;<br>
+}<br>
+J(<br>
+g,<br>
+1)<br>
+{<br>
+O=<br>
+l;<br>
+H&quot;} }} }{ }      }}} {  ;  ;}&quot;<br>
+)+<br>
+o/<br>
+2*<br>
+2)<br>
+;<br>
+e=<br>
+0;<br>
+C<br>
+o&lt;<br>
+4)<br>
+B=<br>
+S(<br>
+B)<br>
+;<br>
+C!<br>
+U(<br>
+B,<br>
+-1<br>
+,0<br>
+))<br>
+{<br>
+H&quot;  }} {;{ ; }; }  } &quot;<br>
+))<br>
+;<br>
+F<br>
+0;<br>
+}<br>
+H&quot;  {  {;{ ; ; { ; ;{{ }  }  ; ; { }   } }; ; { ; }} }{ ; { ; ;{{ ; } }   &quot;<br>
+)+<br>
+(o<br>
+&amp;1<br>
+)*<br>
+13<br>
+,I<br>
+(&quot;   }{{};   }   &quot;<br>
+)+<br>
+U(<br>
+B,<br>
+-1<br>
+,1<br>
+))<br>
+;<br>
+C<br>
+o&amp;<br>
+4)<br>
+{<br>
+o&amp;<br>
+1?<br>
+scanf<br>
+(&quot;%d&quot;<br>
+,&amp;<br>
+n)<br>
+<img class="em" src="../assets/img/emoticons/sad.gif" alt=":(" width="19" height="19"><br>
+scanf<br>
+(&quot;%d%d&quot;<br>
+,&amp;<br>
+m,<br>
+&amp;n<br>
+),<br>
+--<br>
+m)<br>
+;<br>
+Z=<br>
+A<br>
+N&gt;&gt;<br>
+m&amp;<br>
+1?<br>
+T(<br>
+B,<br>
+m,<br>
+n)<br>
+:-<br>
+1;<br>
+C<br>
+g=<br>
+Z&gt;&gt;<br>
+7!=<br>
+U(<br>
+B,<br>
+-1<br>
+,1<br>
+))<br>
+{<br>
+H&quot;{ ; { {} { }{ ;}  ; {   &quot;<br>
+))<br>
+;<br>
+}<br>
+}<br>
+else<br>
+{<br>
+A<br>
+U=<br>
+-(<br>
+A<br>
+V=<br>
+1&lt;&lt;<br>
+30<br>
+);<br>
+for<br>
+(b<br>
+=4<br>
+;<br>
+e&lt;<br>
+65536<br>
+&amp;&amp;<br>
+b&lt;<br>
+20<br>
+;<br>
+b++<br>
+){<br>
+Z=<br>
+(o<br>
+&amp;1<br>
+?f<br>
+(B<br>
+,m<br>
+,b<br>
+,-<br>
+2)<br>
+<img class="em" src="../assets/img/emoticons/biggrin.gif" alt=":d" width="19" height="19"><br>
+(B<br>
+,b<br>
+))<br>
+.T<br>
+;<br>
+}<br>
+o&amp;<br>
+1?<br>
+H&quot; }{ }   &quot;<br>
+),<br>
+Z&gt;&gt;<br>
+5&amp;<br>
+3^<br>
+3)<br>
+:H<br>
+&quot; }{ }   } }{ }   &quot;<br>
+),<br>
+32<br>
+-(<br>
+Z&amp;<br>
+31<br>
+),<br>
+Z&gt;&gt;<br>
+5&amp;<br>
+3^<br>
+3)<br>
+;<br>
+}<br>
+}<br>
+B=<br>
+V(<br>
+B,<br>
+Z)<br>
+;<br>
+g=<br>
+o;<br>
+C<br>
+_)<br>
+{<br>
+o|=<br>
+1;<br>
+m=<br>
+A<br>
+T;<br>
+}<br>
+else<br>
+{<br>
+o=<br>
+o/<br>
+2*<br>
+2^<br>
+4;<br>
+}<br>
+C<br>
+g&lt;<br>
+4)<br>
+{<br>
+B=<br>
+S(<br>
+B)<br>
+;<br>
+}<br>
+}<br>
+}<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#4 楼</span><span>2004/06/11 01:04pm</span></div><div class="pc">#include &lt;stdio.h&gt;<br>
+<br>
+char<br>
+*T=&quot;IeJKLMaYQCE]jbZRskc[SldU^V\\X\\|/_&lt;[&lt;:90!\&quot;$434-./2&gt;]s&quot;,<br>
+K[3][1000],*F,x,A,*M[2],*J,r[4],*g,N,Y,*Q,W,*k,q,D;X(){r  [r<br>
+[r[3]=M[1-(x&amp;1)][*r=W,1],2]=*Q+2,1]=x+1+Y,*g++=((((x&amp;     7)<br>
+-1)&gt;&gt;1)-1)?*r:r[x&gt;&gt;3],(++x&lt;*r)&amp;&amp;X();}E(){A||X(x=0,g       =J<br>
+),x=7&amp;(*T&gt;&gt;A*3),J[(x[F]-W-x)^A*7]=Q[x&amp;3]^A*(*M)[2         +(<br>
+x&amp;1)],g=J+((x[k]-W)^A*7)-A,g[1]=(*M)[*g=M[T+=A            ,1<br>
+][x&amp;1],x&amp;1],(A^=1)&amp;&amp;(E(),J+=W);}l(){E(--q&amp;&amp;l              ()<br>
+);}B(){*J&amp;&amp;B((D=*J,Q[2]&lt;D&amp;&amp;D&lt;k[1]&amp;&amp;(*g++=1                ),<br>
+!(D-W&amp;&amp;D-9&amp;&amp;D-10&amp;&amp;D-13)&amp;&amp;(!*r&amp;&amp;(*g++=0)                   ,*<br>
+r=1)||64&lt;D&amp;&amp;D&lt;91&amp;&amp;(*r=0,*g++=D-63)||D                     &gt;=<br>
+97&amp;&amp;D&lt;123&amp;&amp;(*r=0,*g++=D-95)||!(D-k[                       3]<br>
+)&amp;&amp;(*r=0,*g++=12)||D&gt;k[3]&amp;&amp;D&lt;=k[                          1]<br>
+-1&amp;&amp;(*r=0,*g++=D-47),J++));}j(                            ){<br>
+putchar(A);}b(){(j(A=(*K)[D*                              W+<br>
+r[2]*Y+x]),++x&lt;Y)&amp;&amp;b();}t                                 ()<br>
+{(j((b(D=q[g],x=0),A=W)                                   ),<br>
+++q&lt;(*(r+1)&lt;Y?*(r+1):                                     Y)<br>
+)&amp;&amp;t();}R(){(A=(t(                                        q=<br>
+0),&#x27;\n&#x27;),j(),++r                                          [2<br>
+]&lt;N)&amp;&amp;R();}O()                                            {(<br>
+j((r[2]=0,R(                                              ))<br>
+),r[1]-=q)                                                &amp;&amp;<br>
+O(g-=-q)                                                  ;}<br>
+C(){(                                                     J=<br>
+gets                                                      (K<br>
+[1]))&amp;&amp;C((B(g=K[2]),*r=!(!*r&amp;&amp;(*g++=0)),(*r)[r]=g-K[2],g=K[2<br>
+],r[<br>
+1]&amp;&amp;<br>
+O())<br>
+);;}<br>
+main<br>
+(){C<br>
+((l(<br>
+(J=(<br>
+A=0)<br>
+[K],<br>
+A[M]<br>
+=(F=<br>
+(k=(<br>
+M[!A<br>
+]=(Q<br>
+=T+(<br>
+q=(Y<br>
+=(W=<br>
+32)-<br>
+(N=4<br>
+))))<br>
++N)+<br>
+2)+7<br>
+)+7)<br>
+),Y=<br>
+N&lt;&lt;(<br>
+*r=!<br>
+-A))<br>
+);;}<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#5 楼</span><span>2004/06/11 01:05pm</span></div><div class="pc">#define _POSIX_SOURCE /* you are not supposed to understand this */<br>
+#define O(OOO,OO0,O00,O0O,OO,O0)\0##O0O%:%:OO\0##O0%:%:OOO\0##OO0%:%:O00<br>
+#include&lt;signal.h&gt;<br>
+static volatile sig_atomic_t One;<br>
+#include&lt;stdlib.h&gt;<br>
+#include&lt;unistd.h&gt;<br>
+#define Zero(NULL)#NULL<br>
+#define ONE(One) Zero(One)<br>
+in??/<br>
+t<br>
+#line 10 &quot;01\015&quot;<br>
+main (register zero, char **ONE)<br>
+%:<br>
+&lt;% switch (sizeof __FILE__ &lt; zero) case 1: return One /= zero;<br>
+{ auto one = zero = atoi (ONE&lt;:zero-1:&gt;);<br>
+do for (one += alarm (One |= (signal (__LINE__, (void(*)(register))main)<br>
+!= SIG_ERR)); One; ++one);<br>
+while (zero -= write (1, __FILE__+(one&amp;1), 1));<br>
+return write (1, 1+__FILE__+1, 1) != 1;<br>
+%&gt;}<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#6 楼</span><span>2004/06/11 01:05pm</span></div><div class="pc">typedef void e();<br>
+<br>
+e *w,*l,*u,*_o,*j,*t,*O,exit,b,c_,b_,a_,c,a,z_,x_,d,y_,_m;<br>
+int q,m,_d,z,k,h,f[99];<br>
+char y[26],_p[40][26],_q,r[2],*_,**s,*i,<br>
+<br>
+*x[]= { &quot;\n&quot;, &quot;)&quot;, &quot;if (&quot;, &quot;}\n&quot;, &quot;);\n\n&quot;, &quot;    &quot;, &quot;,&amp;&quot;, &quot;\&quot;&quot;,<br>
+  &quot;,&quot;, &quot; %%d&quot;, &quot;;\n\n    scanf(\&quot;%%d&quot;, &quot;%%d &quot;, &quot;else &quot;, &quot;,&quot;, &quot;&lt;&quot;,<br>
+  &quot;);\n&quot;, &quot;printf(\&quot;&quot;, &quot;main()\n{\n    int a&quot; };<br>
+<br>
+void  g(){ O=j; printf(_); }<br>
+void _j(){ O=_o; m=!m; h=h+m*(long)t; }<br>
+void _u(){ O=g; _=x[0]; j=b; }<br>
+void _r(){ O=g; _=x[1]; j=_u; }<br>
+void _f(){ O=g; *r=y[k-1]; _=r; j=_r; }<br>
+void _l(){ O=g; _=x[2]; j=x_; }<br>
+void _c(){ O=(e*)h; }<br>
+void  n(){ O=_j; t=w; _o=_c; }<br>
+void  p(){ O=_j; h=0; t=l; _o=n; }<br>
+void _b(){ O=p; q=*i+q*10-&#x27;0&#x27;; i=i+1; m=*i; w=_b; l=c; }<br>
+void _s(){ O=g; _=x[3]; j=exit; }<br>
+void  v(){ O=p; z=z-1; m=z; w=z_; l=_s; }<br>
+void _a(){ O=g; _=x[4]; *y=x[17][1]; z=0; j=b; }<br>
+void _z(){ O=g; _=x[5]; j=p; k=k-1; m=k; w=_z; l=u; }<br>
+void _h(){ O=g; _=x[6]; j=a_; }<br>
+void _e(){ O=g; _=x[7]; k=0; j=_h; }<br>
+void _t(){ O=g; _=x[8]; j=d; }<br>
+void _g(){ O=g; _=x[7]; j=_t; k=0; }<br>
+void _k(){ O=_z; k=f[z]; _q=y[k]; y[k]=y[k-1]; y[k-1]=_q; u=b_; k=z; }<br>
+void d_(){ O=_k; y[z+1]=x[17][1]+z; f[z]=z+1; }<br>
+void b (){ O=p; z=z+1; m=q-z; w=c_; k=z; l=_z; u=a; }<br>
+void e_(){ O=g; _=x[9]; k=k+1; m=k&lt;q; w=e_; l=_e; j=p; }<br>
+void f_(){ O=g; _=x[10]; k=1; j=e_; }<br>
+void g_(){ O=g; _=x[11]; j=p; k=k-1; m=k; w=g_; l=_g; }<br>
+void h_(){ O=p; _p[z][k]=y[k]; k=k+1; m=k&lt;=z; w=h_; l=d_; }<br>
+void i_(){ O=p; y[k]=_p[z][k]; k=k+1; m=k&lt;=z; w=i_; l=v; }<br>
+void j_(){ O=i_; k=0; }<br>
+void k_(){ O=p; m=k&gt;1; w=_l; l=_u; }<br>
+void l_(){ O=g; _=x[12]; j=k_; }<br>
+void m_(){ O=g; _=x[13]; j=y_; }<br>
+void n_(){ O=p; k=k+1; m=k&lt;q; w=_h; l=_a; }<br>
+void o_(){ O=g; _=x[14]; j=_f; }<br>
+void c_(){ O=h_; k=0; }<br>
+void p_(){ O=g; _=x[15]; j=v; }<br>
+void b_(){ O=p; k=f[z]; m=k&lt;=z; w=l_; l=k_; }<br>
+void a_(){ O=g; *r=x[17][1]+k; _=r; j=n_; }<br>
+void q_(){ O=p; k=k+1; m=k&lt;q; w=m_; l=f_; }<br>
+void c (){ O=g; r[1]=0; k=1; j=m_; }<br>
+void a (){ O=g; k=z; j=g_; _=x[16]; }<br>
+void z_(){ O=p; f[z]=f[z]-1; m=f[z]; w=_k; l=j_; }<br>
+void x_(){ O=g; *r=y[k-2]; _=r; j=o_; }<br>
+void d (){ O=g; *r=y[k]; _=r; k=k+1; m=k&lt;z; w=_t; l=p_; j=p; }<br>
+void y_(){ O=g; *r=x[17][1]+k; _=r; j=q_; }<br>
+void r_(){ O=_b; _=x[17]; s=(char**)_d; s=s+1; i=*s; q=0; }<br>
+main(v,c){ O=r_; _d=c;<br>
+  x: (O)(); goto x; }<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#7 楼</span><span>2004/06/11 01:05pm</span></div><div class="pc">#include &lt;stdlib.h&gt;<br>
+#include &lt;stdio.h&gt;<br>
+#define l #define<br>
+#define p(p) l p b ( m p u X )<br>
+<br>
+l i    int<br>
+l n    struct n<br>
+l x ){ return (<br>
+l A -&gt;<br>
+l N n*<br>
+<br>
+n { i c ; N L ; N R ; N U ; N ( * F ) ( N ) ; } ;<br>
+<br>
+l F A F<br>
+l U A U<br>
+l R A R<br>
+l L A L<br>
+l m q = malloc(sizeof * q ) Z F =<br>
+l e z F ( p ) ) ; }<br>
+l f e N<br>
+l g z L Q s f<br>
+l h ( N p x<br>
+l H h p L U Q<br>
+l s R z R = q<br>
+l t ) ? p : (<br>
+l z , p<br>
+l Z , q<br>
+l Q = p<br>
+l w ! p U t p U L Q z Q U ,<br>
+l D W p R U = 0 z R Q R F ( p R ) z R F != E t<br>
+l W h w<br>
+l X z = q , 0<br>
+l V w p F = v z L Q<br>
+l O m o Z L Q<br>
+l M m E Z A c =<br>
+l r Z R Q<br>
+l u Z U Q<br>
+l a ) ) ) ? 0 : j ( !<br>
+l k ( i c x<br>
+l y 0 ) ; } i<br>
+<br>
+N q ; N<br>
+o H z Q L f<br>
+v H U z Q L f<br>
+K W V L R f<br>
+J W V R f<br>
+I h V R f<br>
+#if 0<br>
+Y W q Q g<br>
+#endif<br>
+S W w w O L L R r s , O L R r R R g<br>
+E D p F Q L A c - p R A c ? J : K f<br>
+P D w putchar ( p L R A c ) , m I g<br>
+G W M getchar ( ) g<br>
+p ;<br>
+<br>
+i j k c ? O U r u U U X : y b k y d k y<br>
+<br>
+l d(d) ( ( d a b<br>
+l b(b) ( ( b a d<br>
+l E(E) b ( M E u X )<br>
+<br>
+main k i ) ! (<br>
+<br>
+p (I)<br>
+p (J)<br>
+p (K)<br>
+#if 0<br>
+p (Y)<br>
+#endif<br>
+p (P)<br>
+p (G)<br>
+<br>
+p (S)<br>
+l  B   b (S (K S) K)<br>
+l  SS  b (B (B S) B)<br>
+l  C   b (SS B S (K K))<br>
+l  CC  b (B (B C) B)<br>
+l  BB  b (CC B (B B B) B)<br>
+<br>
+l  Y   b (S (C B (S I I)) (C B (S I I)))<br>
+<br>
+l  CI  b (C I)<br>
+<br>
+l ef E(EOF)<br>
+l sp E(&#x27; &#x27;)<br>
+l ob E(&#x27;(&#x27;)<br>
+l cb E(&#x27;)&#x27;)<br>
+l lm E(&#x27;\\&#x27;)<br>
+l nl E(&#x27;\n&#x27;)<br>
+l ht E(&#x27;\t&#x27;)<br>
+l qs E(&#x27;S&#x27;)<br>
+l qk E(&#x27;K&#x27;)<br>
+l qi E(&#x27;I&#x27;)<br>
+<br>
+l pair b (BB (B (B K)) C CI)<br>
+l atom b (B K CI)<br>
+<br>
+l bind b (CC B B C)<br>
+<br>
+l ore b (SS (CI K))<br>
+l gns b (Y (B (bind G) (CC S (C (ore sp (ore nl ht))) CI)))<br>
+<br>
+l pr b (Y (CC C (BB CI (B (BB (bind (P ob)) K)) (SS C (CC C (BB BB bind) K) (C (CC bind) (K (P cb))))) P))<br>
+<br>
+l trans b (Y (B (bind gns) (S (BB S (C lm) lam) (C (BB S (C ob) brac) (S (C cb (CI (atom sp))) (S (C ef (CI (atom sp))) (B CI atom)))))))<br>
+<br>
+l brac b (S bind (B Y (C (BB B B bind) (S (BB S (BB S (S I)) (CC (BB (B K)) (BB K) pair)) (CC S (CC BB (BB C (C (CI sp)) CI)) pair)))))<br>
+         <br>
+l lam b (B (bind gns) (C (CC BB bind (B CI)) abs))<br>
+<br>
+l abs b (Y (C (BB S (BB C CI) (SS S (BB C (BB B opt)) I)) (CC S (C C (atom qi)) (B (pair (atom qk)) atom))))<br>
+<br>
+l make b (B pair (pair (atom qs)))<br>
+<br>
+l opt b (S (S I (S (BB (CC B) CI (BB K K make)) (S (BB C (BB C (C (CI qk))) (SS (SS S) (S (BB (BB (S I)) S (BB (BB (CC B) CI) (BB K K) make)) (B (CC B (BB (CC C) (BB (C (CI qk)) (pair (atom qk))) pair)) make)) (B (C (BB B C (C (CI qi)))) make))) make))) (B K make))<br>
+<br>
+(bind (bind trans pr) (P nl) I)<br>
+<br>
+e<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#8 楼</span><span>2004/06/11 01:07pm</span></div><div class="pc">#define C &quot; &quot;<br>
+#define O( _ ) # _<br>
+#define R( n , d ) e ( n , d )<br>
+#define e(p,o)o##p<br>
+#define D O ( % ) O ( l ) O ( d )<br>
+#define U R ( e ( g , n ) , e ( o , l ) )<br>
+#define M H ( R ( e ( c , i ) , t ) , R ( e ( a , t ) , s ) )<br>
+#define P H ( R ( e ( f , t ) , n ) , R ( e ( i , r ) , p ) ) (<br>
+#define H(O,r)R(O,r)<br>
+#include&lt;stdio.h&gt;<br>
+H ( R ( e ( f , e ) , e ( d , e<br>
+)) , R(e ( p,y ) ,t) ) H<br>
+( R( e( t, c) ,u ), R( e<br>
+( r ,t) , s)) { Un, t ;}<br>
+F ; H ( R ( e ( f , e ) , e ( d<br>
+, e )), R (e( p ,y) , t)<br>
+) H( R( e( d, e) ,e (n ,<br>
+g) ) ,R( e (i, s ),e ( n<br>
+, u ) ) ) U B ; M F I [ 4 * 5 ]<br>
+,w [ 4*5 ] ,p[ 4 ]={ { 9<br>
+, 1} ,{ 1, 1} ,{ 1, 1} ,<br>
+{ 6 *7, 1 }}; M R(e ( t,<br>
+n ) , i ) J ; M R ( e ( d , i )<br>
+, e (o, v ))o ( Ff) { e(<br>
+f ,i )( f. t- 1) {J =P D<br>
+O( / )D, f .n, f .t) ; }<br>
+R ( e ( e , s ) , e ( l , e ) )<br>
+{J = PD, f .n) ; }}M R (<br>
+e (d ,i ), e( o, v) )n (<br>
+F * f){ U a=( * f). n ,b<br>
+= ( * f ) . t ; e ( f , i ) ( b<br>
+) { H(R ( e(e , l), i ),<br>
+e (h ,w )) (a ){ Ui =b %<br>
+a; b =a; a =i; } b=b &lt; 0<br>
+? - b : b ; ( * f ) . n e ( = ,<br>
+/) b ;(* f ).t e (=, / )<br>
+b ;} }R (e (t ,n ), i) R<br>
+( e (n, i ),e ( a,m ) )(<br>
+R ( e ( t , n ) , i ) a , R ( e<br>
+( r ,a) , e(h , c)) * v[<br>
+] ){ Bm ,W ;R (e (t ,n )<br>
+,i ) i,c ; R(e ( r,o ) ,<br>
+f ) ( i = 1 ; i &lt; 5 ; i = i + 1<br>
+){ e (f, i )(a &gt; i){ J =<br>
+H (R (e (f ,n ), a) ,R (<br>
+e ( c,s ) ,s) ) (v[ i ],<br>
+D O ( / ) D , &amp; p [ i - 1 ] . n<br>
+, &amp; p[i - 1]. t );} n (p<br>
++ i- 1) ;} I[ 0] =p [1 ]<br>
+;R ( e(r , o), f )(i = 0<br>
+; i &lt; p [ 0 ] . n ; i = i + 1 )<br>
+{I [ i+1 ] .n= I [i] . n<br>
+* p[ 2] .t +p [2 ]. n* I<br>
+[ i ].t ; I[i + 1]. t =I<br>
+[ i ] . t * p [ 2 ] . t ; n ( I<br>
++ i +1) ; }R( e (r, o ),<br>
+f )( W= ~( ~0 e( &lt;, &lt;) p<br>
+[0 ] .n* 2 );~ ( B)0 - W<br>
+; W = W - 1 ) { w [ c = 0 ] = I<br>
+[0 ] ;R( e (r, o ),f ) (<br>
+m =W ,i =1 ;! (i &gt;p [0 ]<br>
+. n );i = i+1 , m=m / 4)<br>
+{ e ( f , i ) ( ( m &amp; 3 ) &lt; 2 )<br>
+{ e (f, i )(m &amp; 1){ w [c<br>
+] .n e( =, *) I[ i] .t ;<br>
+e( f ,i) ( (w[ c ].t e (<br>
+= , * ) I [ i ] . n ) &lt; 0 ) { w<br>
+[c ] .ne ( =,* ) -1; w [<br>
+c ]. te (= ,* )- 1; }} R<br>
+( e (e, s ),e ( l,e ) ){<br>
+w [ c ] . n e ( = , * ) I [ i ]<br>
+. n ;w[ c ].t e (=, * )I<br>
+[ i] .t ;} }R (e (e ,s )<br>
+,e ( l,e ) ){w [ c=c + 1<br>
+] = I [ i ] ; } } R ( e ( r , o<br>
+), f )(m = W,i = c=0 ; i<br>
+&lt; p[ 0] .n ;i =i +1 ,m =<br>
+m / 4){ e (f, i )(( m &amp;3<br>
+) &gt; 1 ) { w [ 0 ] . n = w [ 0 ]<br>
+. n *w[ c +1] . t+( ( m&amp;<br>
+1 )? -1 :+ 1) *w [c +1 ]<br>
+.n * w[0 ] .t; w [0] . t<br>
+= w [ 0 ] . t * w [ c = c + 1 ]<br>
+.t ; }}n ( w); e (f, i )<br>
+( !p [3 ]. te (| ,| )( !<br>
+( p [3] . n-w [ 0]. n )e<br>
+( &amp; , &amp; ) ! ( p [ 3 ] . t - w [<br>
+0 ] .t) ) ){R ( e(r , o)<br>
+, f) (m =W ,i =0 ;i &lt;p [<br>
+0] . n;i = i+1 , m=m / 4<br>
+) { o ( I [ i ] ) ; J = P C O (<br>
+%) O (c) C ,O( * )O( / )<br>
+O (+ )O (- )[ m&amp; 3] ); }<br>
+o ( I[i ] );J = PCO ( =)<br>
+C ) ; o ( w [ 0 ] ) ; J = P O (<br>
+% ) O(c ) ,e( 0 ,1) ) ;}<br>
+} H( R( e( n, r) ,u ), R<br>
+(e ( t,e ) ,r) ) J-1 ; }<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#9 楼</span><span>2004/06/11 01:08pm</span></div><div class="pc">#define x char<br>
+#define z else<br>
+#define w gets<br>
+#define r if<br>
+#define u int<br>
+#define s main<br>
+#define v putchar<br>
+#define y while<br>
+#define t &quot; A?B?K?L?CIF?MSP?E?H?O?R?DJG?NTQ?????U?V?????X???????Z????W??Y??&quot;<br>
+ s (   )  {   x* c  ,  b[ 5  * 72   ]; u  a, e  ,  d   [  9<br>
+*9 *9 ]  ;    y  (w  ( b) ){            r  ( 0   [ b] -7 *<br>
+5        )    {  c  =     b    ;       y  (  (*    c  -  6<br>
+* 7 )* *  c )c =  c+ 1  ;   r ((   -0 )  [ c  ] &amp;&amp;  w (  b   +<br>
+  8 *  5*    3        ) &amp;&amp; w          (b   +8      *5  * 6) )<br>
+  { a       =  0; y     (                  a       [     b  ]<br>
+ ) {    a [  d  ] = ! !    ( a[ b]   -   4 *8 )    ;  a  =   a +<br>
+1;  }   y (a   &lt;  8 *  5      *  3   )  d      [   (   a ++ )<br>
+]  =      0       ; a        =       0;            y(    b  [<br>
+ a +  8  *3   *  5  ] )  {   d  [ a  ]   = a  [    d] +  !  !( b[<br>
+a+ 40  *  3     ]  -4  * <img class="em" src="../assets/img/emoticons/smile.gif" alt="8)" width="19" height="19"> *  2    ;      ++  a   ;   }     a  =<br>
+ 0       ;      y  (     a     [  b +      6          *  40 ]<br>
+)  {a [d ]  +=  !   !  ( b[ a   +    5 *  6  *    8  ] - 4   *<br>
+ 8        ) *  4;   a =   a  + 1    ;} a=   0;   y  (a   &lt;3 *8<br>
+   *5       )  {    r    (     a    [       d    ]  )    {  e<br>
+ =  1  ; y    (   e[ a  +  d] ){    *  ( d+ a+    e )   = a[ d<br>
++e -  1] +(       d   [     a  +   e  ]  &lt;&lt;  (   3* e) )     ;e<br>
+ =    e           +  1  ;} a       =        a     +<br>
+e -  1     ; v( !! (  *  (  d+<br>
+  a)  %   (  64  )  - 12  *  5<br>
+  )             +  (  e<br>
+&gt;  4   ) ?t [   e   &gt;2 ?  2  :a    [ d   ]  ]   :6 *  8  +( t  [ d[<br>
+ a    ]/ 8     /8   ]  -4  )      %( 10 )  )    ;  r(  ! (2 [a<br>
++  d] +  3  [d +       a  ]  )    )        v    (  4  *     8    )<br>
+ ;  }    a =   a  + 1 ; } v    (5 *  2     )  ;  }    z {c =b ;   e<br>
+=  0    ;     y  (*   c )  {   *   c +=   -  (* c    &gt;   8 *     12<br>
+   )    *  32    ;      a         =  8       *  8       ;  r  (* c<br>
+ &gt;=  48  &amp;&amp;*  c&lt;8  *8   -6)  {*c  =(   * c  + 1<br>
+ )   %(  5    * 2  ) +  65   ;y(  --a  &gt;0   &amp;&amp;*<br>
+c-  a[  t]   );   d[   (e   ++   )]   =4   <img class="em" src="../assets/img/emoticons/sads.gif" alt=";(" width="19" height="19"><br>
+ * (  d +  (e   ++)  ))=  07   ;}z  y(a  --  &gt;1<br>
+ &amp;&amp;*  c-   t[a  ]);  d[   ( e  = e  +    1)  -<br>
+1]   =a   %8   ;y   (a   /=   <img class="em" src="../assets/img/emoticons/smile.gif" alt="8)" width="19" height="19">   d[   (e  ++<br>
+ ) ]  =    a% 8   ; ++ c   ; *  (   e ++   +d )  =0<br>
+;} --  e   ;r    (         e &gt;0  ) {a  =   1   ;<br>
+y          (  a&lt;       8     )  {   c =       b  ;y<br>
+ ( c  &lt;e +b  )   {  v  (  *     ( c  -    b + d  )&amp;   a? 6  *7<br>
+:8       *  4     ) ;   c ++   ;} a=  a   +    a  ;    v  ( 2*<br>
+   5) ;  }  v    (  5*    2    )          ;   }} }}      }<br>
+<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#10 楼</span><span>2004/06/11 01:08pm</span></div><div class="pc">#define fine #define de #define/**/ /**/*#define*/<br>
+#define de #define<br>
+#define do de<br>
+<br>
+do { begin<br>
+do you like (green eggs and ham++)?<br>
+do you eat them: in a box?<br>
+do you eat them with a fox?0<br>
+do } end<br>
+<br>
+fine<br>
+fine, just fine.<br>
+<br>
+                    /*@@@@@@@@@@@@=___<br>
+                   /@@@@@@@@@@@@@@@@@@@a<br>
+                   @@@@@@@@@@@@@@@@@@@@@<br>
+                   |@@@@@@@@@@@@@@@@@@@@<br>
+                    @@@@@@@@@@@@@@@@@@@@<br>
+                     \@=~         ~~@@@/<br>
+                      \               /<br>
+                       \              |<br>
+                       /@@@@@===__    |<br>
+                       @@@@@@@@@@@@==/<br>
+                      /@@@@@@@@@@@@@@<br>
+                      @@@@@@@@@@@@@@@<br>
+                     / ~~~====@@@@@@<br>
+                    /           ~~~/<br>
+                   |              /<br>
+                  /____          |<br>
+                 @@@@@@@@=====__/<br>
+                @@@@@@@@@@@@@@@@<br>
+               /@@@@@@@@@@@@@@@<br>
+              /@@@@@@@@@@@@@@@|<br>
+          ___/        ~~~~@@*/<br>
+   char groo(p,q)int p;int q;{return<br>
+((char)          (--q*q+   (p/10)*q+--p))<br>
+       ;          }void grem /**/  (){ int x=0<br>
+     ;             printf(&quot;   &quot;)<br>
+     ;/**/   /**/    for(;x&lt;16<br>
+    ;                x++)printf<br>
+   (                 &quot;%c&quot;,groo(x<br>
+   ,    8))            ;printf<br>
+   (                   &quot;\n\n&quot;)<br>
+  ;                  }void cred(a<br>
+ )                   int a;{int<br>
+                    x=0;printf<br>
+ (                  &quot;%c  &quot;<br>
+ , /*_____===~*/  groo(a,8))<br>
+  ;             for(;x&lt;16<br>
+   ;           x++)printf<br>
+    (         &quot;%c&quot;,(char)<br>
+      a*16+ x);printf(<br>
+       &quot;\n&quot;);}main(a<br>
+          ,b)int a;<br>
+ char **b   ;{int        x=2;<br>
+    do(x=0;x&lt;4;x++)exit(0);<br>
+  for(grem();x&lt;1&lt;&lt;3+(int)b[0]<br>
+[0]%2;)cred            (++x-1);}<br>
+<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#11 楼</span><span>2004/06/11 01:09pm</span></div><div class="pc">#ifndef  pdbq<br>
+#ifndef  n<br>
+#define  n 05<br>
+#endif   pqbd<br>
+#define  dpqb __FILE__ <br>
+#define  ppbd &quot;Move disk %d from peg %d to peg %d\n&quot;<br>
+#define  pdbq<br>
+#if      n&amp;01<br>
+#define  dqbp<br>
+#endif   bpdq<br>
+#if      n&amp;02<br>
+#define  dbpq<br>
+#endif   pbdq<br>
+#if      n&amp;04<br>
+#define  pbqd<br>
+#endif   qbpb<br>
+#if      n&gt;&gt;3<br>
+#define  bqdp<br>
+#endif   pbbq<br>
+main(){  pdbq<br>
+printf(  pdbq<br>
+#include dpqb<br>
+#define  qbdp<br>
+#include dpqb<br>
+);}      qbdp<br>
+#else    dpdp<br>
+#ifdef   dqbp<br>
+#define  bdpq<br>
+#endif   bpdd<br>
+#ifdef   dbpq<br>
+#define  bdpq<br>
+#endif   pqpb<br>
+#ifdef   pbqd<br>
+#define  bdpq<br>
+#endif   pdpp<br>
+#ifdef   bqdp<br>
+#define  bdpq<br>
+#endif   pdpp<br>
+#ifdef   bdpq<br>
+#undef   bdpq<br>
+#ifndef  dqbp<br>
+#define  dqbp<br>
+#ifndef  dbpq<br>
+#define  dbpq<br>
+#ifndef  pbqd<br>
+#define  pbqd<br>
+#ifndef  bqdp<br>
+#define  bqdp<br>
+#else    dbqb<br>
+#undef   bqdp<br>
+#endif   qdqb<br>
+#else    pdbq<br>
+#undef   pbqd<br>
+#endif   qdbp<br>
+#else    pqbb<br>
+#undef   dbpq<br>
+#endif   pqbd<br>
+#else    bbpp<br>
+#undef   dqbp<br>
+#endif   ppqb<br>
+#include dpqb<br>
+#ifndef  dqbp<br>
+#ifndef  dbpq<br>
+#ifndef  pbqd<br>
+#ifndef  bqdp<br>
+#define  bdpq<br>
+#endif   pbpp<br>
+#endif   qpdp<br>
+#endif   ddpb<br>
+#endif   qppb<br>
+#ifdef   bdpq<br>
+#undef   bdpq<br>
+#ifndef  qbdp<br>
+pdbq     ppbd<br>
+#else    qbbd<br>
+#ifdef   pqdb<br>
+,1,2,3   pqdb<br>
+#undef   pqdb<br>
+#define  qdbp<br>
+#else    bdbb<br>
+#ifdef   qdbp<br>
+,1,3,1   qdbp<br>
+#undef   qdbp<br>
+#else    bdbd<br>
+,1,1,2   pdbq<br>
+#define  pqdb<br>
+#endif   qppq<br>
+#endif   pqpb<br>
+#endif   bpdd<br>
+#else    pqpq<br>
+#ifndef  qbdp<br>
+pdbq     ppbd<br>
+#else    qqqb<br>
+,1       pdbq<br>
+#ifdef   dqbp<br>
++1       dqbp<br>
+#endif   qqdb<br>
+#ifdef   dbpq<br>
++2       dbpq<br>
+#endif   ppqb<br>
+#ifdef   pbqd<br>
++4       pbqd<br>
+#endif   pqpp<br>
+#ifdef   bqdp<br>
++8       bqdp<br>
+#endif   bbpb<br>
+#ifdef   pqdb<br>
+#ifdef   dqbp<br>
+,1,3     dqbp<br>
+#else    pddp<br>
+,3,1     pdbq<br>
+#endif   qpqq<br>
+#else    dbqb<br>
+#ifdef   qdbp<br>
+#ifdef   dqbp<br>
+,2,1     dqbp<br>
+#else    pqdb<br>
+,1,2     pdbq<br>
+#endif   dbdp<br>
+#else    pdpp<br>
+#ifdef   dqbp<br>
+,3,2     dqbp<br>
+#else    pdbb<br>
+,2,3     pdbq<br>
+#endif   pqpp<br>
+#endif   qbdp<br>
+#endif   pqpp<br>
+#endif   pdbp<br>
+#endif   pqdp<br>
+#include dpqb<br>
+#ifdef   dqbp<br>
+#undef   dqbp<br>
+#ifdef   dbpq<br>
+#undef   dbpq<br>
+#ifdef   pbqd<br>
+#undef   pbqd<br>
+#ifdef   bqdp<br>
+#undef   bqdp<br>
+#else    qddb<br>
+#define  bqdp<br>
+#endif   ppqp<br>
+#else    bddq<br>
+#define  pbqd<br>
+#endif   ddbq<br>
+#else    bbdb<br>
+#define  dbpq<br>
+#endif   qqbd<br>
+#else    ddbq<br>
+#define  dqbp<br>
+#endif   qbdb<br>
+#endif   qbdb<br>
+#endif   qbpp<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#12 楼</span><span>2004/06/11 01:09pm</span></div><div class="pc">#include &lt;stdio.h&gt;<br>
+#include &lt;string.h&gt;<br>
+/*; <br>
+; <br>
+ }  {  <br>
+  <br>
+ <br>
+}{<br>
+} <br>
+ <br>
+{ }  <br>
+ <br>
+<br>
+ <br>
+{  <br>
+{  <br>
+ <br>
+<br>
+{{<br>
+<br>
+}<br>
+} {<br>
+{ }{<br>
+{<br>
+ {  ;<br>
+<br>
+{  ;<br>
+<br>
+ <br>
+<br>
+{<br>
+ {<br>
+{  ;<br>
+<br>
+ <br>
+<br>
+ <br>
+}{<br>
+} }{  <br>
+ <br>
+}<br>
+ <br>
+{<br>
+} { <br>
+{ <br>
+{ <br>
+{ { {  {  {  {  <br>
+ <br>
+<br>
+{{<br>
+<br>
+}<br>
+} {<br>
+{ }{<br>
+;<br>
+{  {  }} <br>
+;  <br>
+}<br>
+ ;  <br>
+{  {  ;  {<br>
+{ }{<br>
+{<br>
+ ;   {  ;  {<br>
+{ }  <br>
+ <br>
+   ;   {  ;  {<br>
+{ }{<br>
+} ;  <br>
+{  {  ; <br>
+;  <br>
+{  { ;  <br>
+{  {  <br>
+ <br>
+<br>
+{  } <br>
+{<br>
+ <br>
+{<br>
+ {<br>
+} <br>
+{   <br>
+<br>
+{} {<br>
+}<br>
+} <br>
+{<br>
+;  <br>
+{ { <br>
+{ <br>
+{;  <br>
+{  {  <br>
+ <br>
+<br>
+{  {<br>
+ { } <br>
+ {<br>
+ <br>
+;  <br>
+{  {  ; <br>
+ ;  <br>
+{  <br>
+ <br>
+<br>
+{  {<br>
+ <br>
+<br>
+ <br>
+{<br>
+<br>
+}<br>
+} {<br>
+;<br>
+{  {      <br>
+} {  {<br>
+ <br>
+  <br>
+<br>
+}  <br>
+ <br>
+<br>
+ <br>
+} {   <br>
+<br>
+{{<br>
+<br>
+}<br>
+} {<br>
+{ }{<br>
+{<br>
+ {      <br>
+} { { <br>
+{ <br>
+ }<br>
+{<br>
+     <br>
+ {<br>
+ <br>
+};  <br>
+{  {  <br>
+<br>
+ <br>
+<br>
+ <br>
+<br>
+ <br>
+{ };  <br>
+{   <br>
+<br>
+{{<br>
+<br>
+}<br>
+} {<br>
+{ } <br>
+{<br>
+;   {  } <br>
+<br>
+{  {<br>
+ { } <br>
+ {<br>
+ <br>
+{  ;<br>
+{   <br>
+<br>
+{<br>
+<br>
+  <br>
+ <br>
+}{<br>
+ <br>
+}   <br>
+}<br>
+ {<br>
+<br>
+<br>
+ {  <br>
+<br>
+<br>
+{ { <br>
+{ <br>
+<br>
+ <br>
+{ };  <br>
+{  {<br>
+<br>
+}<br>
+} {<br>
+{ } <br>
+{<br>
+;   {  } <br>
+<br>
+{  {<br>
+ { } <br>
+ {<br>
+ <br>
+{  ;<br>
+{  {<br>
+<br>
+}<br>
+} {<br>
+}<br>
+} ;   {  {<br>
+ { } <br>
+ ;  <br>
+<br>
+<br>
+{  ;   <br>
+<br>
+{{<br>
+<br>
+}<br>
+} {<br>
+{ }  <br>
+ <br>
+<br>
+ <br>
+{   <br>
+;  <br>
+{ { <br>
+{ <br>
+ <br>
+<br>
+{{<br>
+<br>
+}<br>
+} {<br>
+{ } <br>
+<br>
+} <br>
+  {  { {<br>
+   ;  <br>
+{ { <br>
+   <br>
+ <br>
+<br>
+;<br>
+ <br>
+ <br>
+<br>
+ {  <br>
+ <br>
+<br>
+;<br>
+<br>
+<br>
+{  <br>
+<br>
+  ;<br>
+<br>
+{  ;<br>
+<br>
+<br>
+ <br>
+<br>
+<br>
+ <br>
+<br>
+;<br>
+<br>
+<br>
+ <br>
+;<br>
+{ { {  {  {  {  <br>
+<br>
+{  <br>
+ <br>
+<br>
+{  }<br>
+} <br>
+  <br>
+}{<br>
+{  }  {<br>
+{   <br>
+  <br>
+<br>
+} }{  <br>
+ <br>
+<br>
+{} {<br>
+}<br>
+} <br>
+{<br>
+; <br>
+ <br>
+<br>
+{{<br>
+<br>
+}<br>
+} {<br>
+{ }{<br>
+{<br>
+ {  ;<br>
+<br>
+{  }  } <br>
+ <br>
+<br>
+   } <br>
+{  <br>
+ {  }<br>
+ <br>
+{<br>
+ {<br>
+} <br>
+{  }  {<br>
+{  } <br>
+}<br>
+ <br>
+{<br>
+} {  {{<br>
+ <br>
+ <br>
+<br>
+}<br>
+;  <br>
+{ {  {  {  {  <br>
+<br>
+{  <br>
+ <br>
+<br>
+{  }   <br>
+<br>
+}<br>
+{  }  {<br>
+{    <br>
+ <br>
+ }   <br>
+<br>
+} <br>
+}{  <br>
+{<br>
+{<br>
+{   <br>
+<br>
+{<br>
+<br>
+{  }  } <br>
+ <br>
+<br>
+   } <br>
+{  <br>
+  <br>
+   <br>
+ <br>
+   {  } }   <br>
+{<br>
+;   {    <br>
+ <br>
+{  {  <br>
+{    <br>
+} <br>
+ <br>
+<br>
+ <br>
+  <br>
+{<br>
+{  }<br>
+{  ;  <br>
+{ {  {  {  {  <br>
+<br>
+{  <br>
+ <br>
+<br>
+{  } }} <br>
+{<br>
+} } {  ;<br>
+<br>
+{  {<br>
+ <br>
+<br>
+ <br>
+ }    <br>
+ <br>
+{<br>
+} <br>
+} {  }<br>
+  <br>
+}  {  }<br>
+ <br>
+}<br>
+} }<br>
+{  <br>
+{  {<br>
+ <br>
+<br>
+{<br>
+ {<br>
+;  <br>
+{ {  {  {  {  <br>
+<br>
+{  <br>
+ <br>
+<br>
+{    <br>
+ <br>
+ <br>
+}<br>
+} }} <br>
+{ }{<br>
+{  }  <br>
+<br>
+ <br>
+ {<br>
+{   <br>
+<br>
+{<br>
+<br>
+{  }  {<br>
+{  } }<br>
+{} <br>
+{<br>
+}  <br>
+{<br>
+} {   <br>
+<br>
+{<br>
+<br>
+{  }  {<br>
+{  ;<br>
+<br>
+{   <br>
+{  <br>
+   }<br>
+{    {<br>
+;  <br>
+{ {  {  {  {  <br>
+<br>
+{  <br>
+ <br>
+<br>
+{  }  } <br>
+ <br>
+<br>
+}<br>
+   <br>
+{<br>
+ {<br>
+{  { {  } { {<br>
+<br>
+{<br>
+{  {<br>
+<br>
+ <br>
+<br>
+} <br>
+}<br>
+ <br>
+ {  {<br>
+<br>
+ <br>
+<br>
+} <br>
+{  }   <br>
+<br>
+ <br>
+<br>
+} <br>
+{  ;<br>
+<br>
+{  {<br>
+ <br>
+<br>
+{<br>
+ {<br>
+;  <br>
+{  {  ;<br>
+;  <br>
+<br>
+ { { { <br>
+ <br>
+<br>
+<br>
+<br>
+ <br>
+;<br>
+<br>
+<br>
+ ;<br>
+{ { {  {  {  {  <br>
+<br>
+ <br>
+;  <br>
+;  <br>
+;  <br>
+<br>
+<br>
+{ {  {  {  {  ; <br>
+ <br>
+<br>
+ {  <br>
+<br>
+   <br>
+<br>
+}<br>
+} <br>
+{  {<br>
+ <br>
+}} <br>
+  {   <br>
+ }<br>
+} }{  {{<br>
+{  ;<br>
+;<br>
+<br>
+{  ; <br>
+; <br>
+ ; <br>
+; <br>
+{  {  }{<br>
+} {    <br>
+ <br>
+{   <br>
+{<br>
+ <br>
+   }  ;  <br>
+{  {  <br>
+  {<br>
+{   <br>
+}<br>
+ <br>
+ {{<br>
+} <br>
+{   <br>
+<br>
+{<br>
+<br>
+{  {<br>
+  { } <br>
+{ {<br>
+}{<br>
+} <br>
+} { {  {  {  {  {  {  {  {<br>
+}<br>
+<br>
+{<br>
+ <br>
+}<br>
+{<br>
+   <br>
+ <br>
+   {  }<br>
+    <br>
+}{<br>
+} }  { {<br>
+{<br>
+{  <br>
+<br>
+}{ {;   {  } }  { {<br>
+{<br>
+;   {   <br>
+{<br>
+}<br>
+ <br>
+  <br>
+ <br>
+{<br>
+<br>
+<br>
+ ;   {  {  <br>
+{<br>
+ {  {<br>
+}<br>
+<br>
+{<br>
+ <br>
+}<br>
+{<br>
+   <br>
+ <br>
+   {  {  <br>
+  {  ;<br>
+ {   <br>
+{   <br>
+<br>
+} <br>
+{  { {  {  {  {  {  {  {    <br>
+ <br>
+  <br>
+ {<br>
+{<br>
+   <br>
+{ }{<br>
+ <br>
+  {  {<br>
+<br>
+ <br>
+<br>
+ <br>
+ <br>
+ <br>
+<br>
+}<br>
+{<br>
+{<br>
+ {  {  {  }<br>
+    <br>
+}{<br>
+} }  { {<br>
+{<br>
+{   <br>
+<br>
+} <br>
+{  {<br>
+ <br>
+{<br>
+ {   <br>
+<br>
+{<br>
+<br>
+{  {<br>
+<br>
+  <br>
+ <br>
+{<br>
+;   {   <br>
+ }<br>
+} }{  {{<br>
+{  ;<br>
+;<br>
+<br>
+{  ; <br>
+;  ; <br>
+; ;  <br>
+{ {  {  {  {  <br>
+<br>
+ <br>
+;  <br>
+;  <br>
+;  <br>
+<br>
+<br>
+{ <br>
+ { <br>
+comments!=style<br>
+*/<br>
+int c;char*s=&quot;{ };\n*&quot;;b(){<br>
+<br>
+return<br>
+<br>
+  strchr(s,getchar())-s;}<br>
+ n(){int c;<br>
+c=b()*3;<br>
+ c+=b()/2;<br>
+  c=c*3+b()/2;<br>
+<br>
+return<br>
+<br>
+c==0?&#x27; &#x27;:<br>
+c==1?&#x27;\n&#x27;:<br>
+c==2?&#x27;&#x27;:<br>
+c&lt;33?c+&#x27;a&#x27;<br>
+-3:(c-32)<br>
+*3+&#x27; &#x27;+b<br>
+()/2;<br>
+<br>
+}main(){<br>
+<br>
+while(b()!=6);<br>
+while((c=n())!=&#x27;$&#x27;)<br>
+putchar(c);}<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#13 楼</span><span>2004/06/11 01:10pm</span></div><div class="pc">#       include &lt;stdio.h&gt;<br>
+# define    MAin   printf(&quot;%d\n&quot;<br>
+# define    mAINreturn 0<br>
+# define    MaiN {static<br>
+# define    mAlN  ) {if(<br>
+# define    MA1N   char*<br>
+# define    MAiN    (!!(<br>
+# define    mAiN    atoi<br>
+# define    mAln    &amp;1&lt;&lt;<br>
+# define    MAlN    !=3)<br>
+# define    MAln     )&amp;&amp;<br>
+# define    MAIN     int<br>
+# define    maln     --,<br>
+# define    Maln      &lt;&lt;<br>
+# define    MaIn      ++<br>
+# define    MalN      |=<br>
+# define    MA1n      ||<br>
+# define    malN      -1<br>
+# define    maIN       *<br>
+# define    MaIN       =<br>
+# define    ma1N       )<br>
+# define    Ma1N       (<br>
+# define    Main       ;<br>
+# define    mA1n       !<br>
+# define    MAIn       }<br>
+# define    mA1N       ,<br>
+          MAIN    mAIn<br>
+  Ma1N    MAIN<br>
+  ma1N    mA1N<br>
+  mAiN    Ma1N<br>
+    MA1N ma1N mA1N maIn MaIN malN mA1N    ma1n<br>
+    mA1N  maiN    Main <br>
+    MAIN      main Ma1N MAIN Ma1n mA1N MA1N maIN<br>
+    mAin      mAlN  Ma1n    MAlN<br>
+    mAIN      Main  maIn    MaIn<br>
+       mA1N Ma1n maln mAin MaIn  Main    maIn<br>
+       MaIN   mAiN  Ma1N    Ma1N<br>
+       Ma1n   maln  maIN    mAin<br>
+       MaIn   ma1N  ma1N    Main<br>
+       ma1n   MaIN  mAiN    Ma1N<br>
+       Ma1N   Ma1n  maln    maIN<br>
+       mAin   MaIn  ma1N    ma1N<br>
+       Main   mAIn  Ma1N    mAIn<br>
+       Ma1N   mAIn  Ma1N    mAIn<br>
+       Ma1N   mAIn     Ma1N mAIn    Ma1N mAIn<br>
+Ma1N  mAIn     Ma1N mAIn    Ma1N mAIn<br>
+  Ma1NmAIn     Ma1N   mAIn  Ma1N mAIn<br>
+    Ma1N mAIn Ma1N     mAIn      Ma1N mAIn<br>
+ Ma1N     Ma1n ma1N<br>
+ ma1N     ma1N ma1N<br>
+  ma1N ma1N ma1N ma1N     ma1N ma1N<br>
+  ma1N ma1N     ma1N ma1N<br>
+  ma1N ma1N     Main MAin<br>
+  mA1N maiN ma1N Main mAIN Main     MAIn MAIN<br>
+  mAInMa1N  MAIN     mAin ma1N<br>
+  MaiN MAIN main       MaIN       malN<br>
+  Main  mainMaIn Main     mAIN<br>
+  mA1N   maiN       MalN   Ma1N   MAiN<br>
+  maIn    mAln      main       ma1N<br>
+  MA1n     Ma1N    MAiN       ma1n<br>
+  mAln      main  ma1N       MA1n<br>
+  mAin MAln       Ma1N<br>
+  mA1n      MAiN  ma1n       mAln<br>
+  main      MAln  mAin       ma1N<br>
+  ma1N ma1N   MAln Ma1N mA1n MAiN maIn<br>
+  mAln main   MAln<br>
+  Ma1N MAiN   ma1n<br>
+  mAln    main ma1N MA1n mAin MAln<br>
+  Ma1N    mA1nMAiN<br>
+  ma1n    mAlnmain<br>
+  MAln    mAinma1N<br>
+  ma1N    ma1Nma1N<br>
+  ma1N    ma1NMaln<br>
+  main    mA1NMAiN<br>
+  ma1n    mAlnmain<br>
+  MAln    mAinma1N<br>
+  MA1n    MAiNmaIn<br>
+  mAln     main       MAln<br>
+  Ma1N       MAiN     ma1n<br>
+  mAln main ma1N MA1n<br>
+  mAin      MAln<br>
+  Ma1N      mA1n<br>
+  MAiN      ma1n<br>
+  mAln      main<br>
+  MAln      mAin<br>
+  ma1N      ma1N<br>
+  ma1N      ma1N<br>
+  Main      MAIn<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#14 楼</span><span>2004/06/11 01:37pm</span></div><div class="pc">有点事</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>penty</b><span class="role rz">认证会员</span></div><div class="av"><img src="../avatars/70656e7479.jpg" alt="" width="100" height="101"></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>75</b> 篇<br>注册: 2004/06/03</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#15 楼</span><span>2004/06/11 03:26pm</span></div><div class="pc">悟空你又卖弄……<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">I love liv..</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>水煮的青蛙</b><span class="role smo">总版主</span></div><div class="av"><img src="../avatars/cbaed6f3b5c4c7e0cddc.gif" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips10.gif" alt="">等级: 终极天王 [荣誉]</div><div class="in">发帖: <b>9465</b> 篇<br>注册: 2004/04/15</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#16 楼</span><span>2004/06/11 11:32pm</span></div><div class="pc">反正程序中间空格多少都没关系的，这些也没什么特别的</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.mainlandhku.com/cgi-bin/attachment.cgi?forum=3&amp;topic=828&amp;postno=1&amp;name=9_1115577801&amp;type=.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#17 楼</span><span>2004/06/12 12:36am</span></div><div class="pc">哈哈，别以为这些程序这么简单</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table></div><div class="tnav"><a href="../f4/t56.html">← 上一主题: New IBM patent may encumber simple utility</a><a href="../f4/t46.html">下一主题: [原创]如何删除3721上网助手 →</a></div>
+</div>
+<footer class="foot">由 2005-08-25 的 LeoBBS 备份生成 · 5798 个主题 · 150755 篇帖子<br>只读存档，不能注册、登录或发帖 · 原论坛程序 LeoBBS X © 雷傲科技</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

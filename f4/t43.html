@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎么删除3721上网助手... - Run Run Shaw Building</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/site/favicon.ico">
+</head>
+<body>
+<header class="top"><div class="wrap topbar"><a class="logo" href="../index.html"><img src="../assets/img/site/mainlogo.gif" alt="港大论坛" width="170" height="60"></a><div class="brand"><h1>港大论坛 <small>存档</small></h1><p>2004 – 2005 · LeoBBS X · 只读</p></div><nav class="main"><a href="../index.html">首页</a><a href="../search.html">搜索</a><a href="../about.html">关于存档</a></nav></div></header>
+<div class="wrap">
+
+<div class="crumb"><a href="../index.html">港大论坛</a> → <a href="../index.html#c1">HKU</a> → <a href="../f4/index.html">Run Run Shaw Building</a> → <b>怎么删除3721上网助手...</b></div><div class="tobar"><h2 data-pagefind-meta="title">怎么删除3721上网助手...</h2><span data-pagefind-meta="作者">bahamut</span><span class="tags"></span><span class="meta">浏览: 600 · 回复: 8</span></div><div class="tools"><span>本页 9 篇 · 全主题 9 篇</span></div><div data-pagefind-body><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>bahamut</b><span class="role mo">版主</span></div><div class="ut">掌管大法师之塔的版主</div><div class="av"><img src="../avatars/626168616d7574.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips7.gif" alt="">等级: 精灵使</div><div class="in">发帖: <b>2760</b> 篇<br>注册: 2004/04/16</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#1 楼主</span><span>2004/06/05 12:20pm</span></div><div class="pc">RT,<br>
+一不小心。。<br>
+现在郁闷啊。。。</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.5d5y.com/bbs/UploadFile/2005-3/200532722424634.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"> <br>a heart full of pain/head full of stress/handle of anger/held in my chest/uphill struggle/blood,sweat and tears/nothing to gain/everything to fear</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#2 楼</span><span>2004/06/05 12:34pm</span></div><div class="pc">不太清楚现在版本的3721用它自带的删除能不能搞定～</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#3 楼</span><span>2004/06/05 05:39pm</span></div><div class="pc">去掉3721方法<br>
+作者：佚名转贴自：网络收集点击数：364<br>
+<br>
+本篇文章是为了给你一些提示！其实3721的上网助手还是很好用的，至少在网吧提供不少方便！<br>
+　　3721本身网站上的那个卸载功能并不能把这个让人深恶痛绝(有人认为)的3721给完全卸载掉。。。完全卸载的方法： 由于这个3721网络实名插件是使用rundll32.exe调用连接库的，系统无法终止rundll32.exe进程，所以必须重新启动计算机，按 f8 进入安全模式（f8 只能按一次，千万不要多按！） <br>
+<br>
+　　之后，单击 开始 -&gt; 运行 regedit.exe 打开注册表，进入： <br>
+<br>
+hkey_local_machine\software\microsoft\windows\currentversion\run\ <br>
+删除键：cnsmin <br>
+其键值为：rundll32.exe c:\winnt\downlo~1\cnsmin.dll,rundll32 <br>
+（如果是win98，这里的 c:\winnt\downlo~1\ 为 c:\windows\downlo~1\） <br>
+<br>
+hkey_local_machine\software\microsoft\internet explorer\advancedoptions\ <br>
+删除整个目录：!cns <br>
+这个目录在 internet 选项 -&gt; 高级 中加入了3721网络实名的选项。 <br>
+<br>
+hkey_local_machine\software\3721\ 以及 hkey_current_user\software\3721\ <br>
+删除整个目录：3721 <br>
+<br>
+注：如果您安装了3721的其它软件，如“极品飞猫”等，则应删除 <br>
+整个目录：hkey_local_machine\software\3721\cnsmin <br>
+　　以及　hkey_current_user\software\3721\cnsmin <br>
+<br>
+hkey_current_user\software\microsoft\internet explorer\main\ <br>
+删除键：cnsenable 其键值为：a2c39d5f <br>
+删除键：cnshint 其键值为：a2c39d5f <br>
+删除键：cnslist 其键值为：a2c39d5f <br>
+<br>
+　　在删除完注册表中的项之后，还需要删除存储在硬盘中的3721网络实名文件。 <br>
+<br>
+　　删除如下文件： <br>
+<br>
+　　c:\winnt\downlo~1 目录下 <br>
+　　（如果是win98，这里的 c:\winnt\downlo~1\ 为 c:\windows\downlo~1\ 下同） <br>
+<br>
+2001-08-09 15:34 <br>
+<br>
+3721 <br>
+2001-08-02 17:03 40,960 cnsio.dll <br>
+2001-08-08 14:14 102,400 cnsmin.dll <br>
+2001-08-24 23:14 42 cnsmin.ini <br>
+2001-08-09 10:18 13,848 cnsminex.cab <br>
+2001-07-06 17:57 32,768 cnsminex.dll <br>
+2001-08-25 02:52 115 cnsminex.ini <br>
+2001-08-25 02:51 17,945 cnsminio.cab <br>
+2001-08-02 17:02 32,768 cnsminio.dll <br>
+2001-08-24 23:15 40,793 cnsminup.cab <br>
+<br>
+c:\winnt\downlo~1\3721 目录下 <br>
+<br>
+2001-08-02 17:03 40,960 cnsio.dll <br>
+2001-08-24 15:53 102,400 cnsmin.dll <br>
+2001-07-06 17:59 213 cnsmin.inf <br>
+2001-08-24 15:48 28,672 cnsminio.dll <br>
+<br>
+　　以上文件全部删除，这样3721网络实名“病毒”就从您的计算机中全部清除了。 <br>
+<br>
+　　最后，重新启动计算机，进入正常模式。现在已经完全没有3721网络实名的困扰了！ <br>
+<br>
+巧用hosts文件屏蔽3721 <br>
+<br>
+很多人不喜欢3721功能，但是又觉得卸载很困难，利用下面这个办法，可以解决你的忧虑。 <br>
+<br>
+hosts文件是windows里面自带的将主机名称映射到 ip 地址的一个文本格式的文件，在win98里面，他的名字叫做hosts.sam，一般c:\windows里面，如果c:\windows里面没有，大家可以搜索得到，而在win2000/xp里面，他的名字叫做hosts，没有扩展名，位于\%systemroot%\system32\drivers\etc 文件夹中（%systemroot%指系统安装路径）。无论是在win98还是winxp里面，我们都可以利用hosts这个文件屏蔽3721。操作步骤如下：<br>
+<br>
+我们用记事本打开这个文件，一般会看到 <br>
+<br>
+copyright (c) 1993-1999 microsoft corp. <br>
+# <br>
+# this is a sample hosts file used by microsoft tcp/ip for windows. <br>
+# <br>
+# this file contains the mappings of ip addresses to host names. each <br>
+# entry should be kept on an individual line. the ip address should <br>
+# be placed in the first column followed by the corresponding host name. <br>
+# the ip address and the host name should be separated by at least one <br>
+# space. <br>
+# <br>
+# additionally, comments (such as these) may be inserted on individual <br>
+# lines or following the machine name denoted by a &#x27;#&#x27; symbol. <br>
+# <br>
+# for example: <br>
+# <br>
+# 102.54.94.97 rhino.acme.com # source server <br>
+# 38.25.63.10 x.acme.com # x client host <br>
+<br>
+我们把下面一段话加入在最后面，然后保存就可以屏蔽3721了。 <br>
+<br>
+127.0.0.1 3721.com #3721网络实名 <br>
+127.0.0.1 3721.net #3721网络实名 <br>
+127.0.0.1 cnsmin.3721.com #3721网络实名 <br>
+127.0.0.1 cnsmin.3721.net #3721网络实名 <br>
+127.0.0.1 download.3721.com #3721网络实名 <br>
+127.0.0.1 download.3721.net #3721网络实名 <br>
+127.0.0.1 <a href="http://www.3721.com" target="_blank" rel="noopener">www.3721.com</a> #3721网络实名 <br>
+127.0.0.1 <a href="http://www.3721.net" target="_blank" rel="noopener">www.3721.net</a> #3721网络实名 <br>
+<br>
+如果你想解除屏蔽，只需要把上面自己添加的内容删除即可。<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#4 楼</span><span>2004/06/05 05:39pm</span></div><div class="pc">这是win98下方法，参考</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#5 楼</span><span>2004/06/05 06:04pm</span></div><div class="pc">发信人: Quaful (夸父§提升人品中), 信区: NewSoftware<br>
+标  题: [笔记]3721驻留机制简单研究<br>
+发信站: BBS 水木清华站 (Sat Feb 28 18:50:00 2004), 转信<br>
+<br>
+  目前还没有找到停止该驱动的方法。<br>
+<br>
+  删除方法：在Windows启动前（例如，98下面退出到DOS）删除CnsMinKP*.sys文件。<br>
+注意：3721具有自恢复能力。某些关键文件被删除后，其它模块会试图从3721网站重新<br>
+下载。所以彻底删除前需要断开网络连接。<br>
+<br>
+<br>
+简单研究了一下3721的机制，写在这里，作为心得笔记吧。大部分收获都来自<br>
+Softice + 反汇编，不一定适用于某些版本。<br>
+<br>
+1. CnsMin.dll的驻留方式<br>
+<br>
+3721的核心文件：CnsMin.dll<br>
+通常存在于&lt;Windows Directory&gt;\Downloaded Program Files下。<br>
+<br>
+通过注册表Run键值加载：Rundll32 &lt;dir&gt;\CnsMin.dll, Rundll32<br>
+<br>
+CnsMin.dll提供了一个函数Rundll32供Rundll32.exe调用<br>
+但这个函数只是调用一个真正的驻留函数Rundll32Main()。<br>
+<br>
+Rundll32Main()伪代码：<br>
+<br>
+void Rundll32Main()<br>
+{<br>
+hMutex = CreateMutex(&quot;CNSMINMUTEX&quot;);<br>
+        if(ERROR_ALREADY_EXISTS)<br>
+        {<br>
+                CloseHandle(hMutex);<br>
+                exit;<br>
+        }<br>
+        if(IsWindowsNT()) {<br>
+                SetProcessSecurityInfo();<br>
+        }<br>
+        else {<br>
+                RegisterProcessAsService();<br>
+        }<br>
+        CheckVersion();<br>
+        <br>
+        // CnsMinKP.sys/vxd 内核驱动程序，保护3721关键文件和注册表项不被删除<br>
+        ContactWithCnsMinKPDriver();<br>
+        <br>
+        // 关键的hook，负责将CnsMin.dll注入其他进程空间<br>
+        InstallCBTHook();<br>
+        <br>
+        // 关键的hook，负责将CnsMin.dll注入其他进程空间<br>
+        InstallCallWndProcHook();<br>
+        <br>
+        // CnsMinIO.dll 负责IE地址栏下方的提示<br>
+        InitCnsMinIO();<br>
+        <br>
+        // 一些注册表信息<br>
+        InitRegistry();<br>
+        <br>
+        // 保护CnsMin.dll的钩子不被卸载或抢先<br>
+        InstallGuardTimer();<br>
+<br>
+        CreateMsgWindow();<br>
+<br>
+        // Message loop<br>
+        while (true)<br>
+        {<br>
+                GetMessage(&amp;msg);<br>
+                TranslateMessage(&amp;msg);<br>
+                DispatchMessage(&amp;msg);<br>
+        }<br>
+}<br>
+<br>
+CnsMin主要是通过WH_CBT和WH_CALLWNDPROC两个全局钩子注入IE进程空间的。注入<br>
+IE后，又安装了WH_KEYBOARD，WH_DEBUG等钩子。其中对3721实现其“实名转换”<br>
+有用的是WH_KEYBOARD。这是一个本地钩子。<br>
+<br>
+CnsMin为了保证自己的优先级最高，用了一个定时器函数反复安装钩子，无疑会造成<br>
+系统性能的下降。<br>
+<br>
+我曾经尝试过自己安装一个WH_DEBUG钩子阻止3721钩子的调用，确实起到了效果，<br>
+立即可以使3721失效。但这种方法3721仍然驻留IE进程内，属于指标不治本的方法。<br>
+<br>
+强制结束Rundll32进程，可以暂时卸载3721的驻留代码。但CnsMin.dll通过COM注册已经<br>
+嵌入IE组件中，重新启动IE后，该进程又会重新启动。<br>
+<br>
+2. 3721的防删除手段<br>
+  文件系统驱动：CnsMinKP*.sys 针对NT/2000/XP有不同版本（98下面是CnsMinKP.vxd）<br>
+  通常存在于&lt;System directory&gt;\drivers\目录。<br>
+<br>
+  驱动程序，由Windows启动时加载。<br>
+<br>
+  该驱动程序过滤了对文件和注册表的删除操作。试图删除3721的关键文件和注册表项时，<br>
+直接返回一个TRUE，使Windows认为删除已经成功，但文件和注册表实际上还是在那里。<br>
+  该驱动程序还有一个黑名单（保存在某个外部文件中），阻止Windows读取其他3721的<br>
+竞争对手的插件文件。<br>
+<br>
+  目前还没有找到停止该驱动的方法。<br>
+<br>
+  删除方法：在Windows启动前（例如，98下面退出到DOS）删除CnsMinKP*.sys文件。<br>
+注意：3721具有自恢复能力。某些关键文件被删除后，其它模块会试图从3721网站重新<br>
+下载。所以彻底删除前需要断开网络连接。<br>
+<br>
+3. 针对目前版本的删除步骤：<br>
+a) 运行3721自己提供的删除程序。可以删掉大部分的文件。<br>
+b) 从DOS启动，删除残存文件，如CnsMin.dll，CnsMinKP*.*等<br>
+   可能的目录：Downloaded Program Files目录，Program Files\3721目录，drivers目录<br>
+c) 启动Windows，进入桌面时Windows会报告一些模块找不到的错误，不用理会，删除<br>
+   注册表中3721的值。<br>
+   可能的位置：HKEY_CURRENT_USER: Software\3721<br>
+   HKEY_LOCAL_MACHINE: Windows\CurrentVersion\Run<br>
+                       SYSTEM\CurrentControlSet<br>
+   另外还零散的藏了一些，用关键字查找。<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>bahamut</b><span class="role mo">版主</span></div><div class="ut">掌管大法师之塔的版主</div><div class="av"><img src="../avatars/626168616d7574.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips7.gif" alt="">等级: 精灵使</div><div class="in">发帖: <b>2760</b> 篇<br>注册: 2004/04/16</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#6 楼</span><span>2004/06/05 09:33pm</span></div><div class="pc">谢谢楼上两位,两篇文章我都看到过了.不过还没有试过^^<br>
+BTW,用HOST屏蔽3721的方法现在不行了,因为好象新版的3721用的不是3721自己的域名</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.5d5y.com/bbs/UploadFile/2005-3/200532722424634.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"> <br>a heart full of pain/head full of stress/handle of anger/held in my chest/uphill struggle/blood,sweat and tears/nothing to gain/everything to fear</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#7 楼</span><span>2004/06/06 01:08pm</span></div><div class="pc">干脆用firefox～hoho～那就没这么多烦人事了</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>happy2400</b><span class="role rz">认证会员</span></div><div class="av"><img src="../avatars/686170707932343030.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips5.gif" alt="">等级: 风云使者</div><div class="in">发帖: <b>458</b> 篇<br>注册: 2004/06/11</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#8 楼</span><span>2004/06/19 05:30pm</span></div><div class="pc">我有个问题！为什么要删啊？有什么不好吗？</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">好想忽然停住脚步，感觉到一种叫时间的东西经过自己，而后流逝。。。。。。 <br></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#9 楼</span><span>2004/06/19 10:29pm</span></div><div class="pc">看它不爽</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table></div><div class="tnav"><a href="../f4/t58.html">← 上一主题: 大家给电脑版提点建议</a><a href="../f4/t57.html">下一主题: [求助]怎样上网？ →</a></div>
+</div>
+<footer class="foot">由 2005-08-25 的 LeoBBS 备份生成 · 5798 个主题 · 150755 篇帖子<br>只读存档，不能注册、登录或发帖 · 原论坛程序 LeoBBS X © 雷傲科技</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于funny病毒＋b4一下瑞星 - Run Run Shaw Building</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/site/favicon.ico">
+</head>
+<body>
+<header class="top"><div class="wrap topbar"><a class="logo" href="../index.html"><img src="../assets/img/site/mainlogo.gif" alt="港大论坛" width="170" height="60"></a><div class="brand"><h1>港大论坛 <small>存档</small></h1><p>2004 – 2005 · LeoBBS X · 只读</p></div><nav class="main"><a href="../index.html">首页</a><a href="../search.html">搜索</a><a href="../about.html">关于存档</a></nav></div></header>
+<div class="wrap">
+
+<div class="crumb"><a href="../index.html">港大论坛</a> → <a href="../index.html#c1">HKU</a> → <a href="../f4/index.html">Run Run Shaw Building</a> → <b>关于funny病毒＋b4一下瑞星</b></div><div class="tobar"><h2 data-pagefind-meta="title">关于funny病毒＋b4一下瑞星</h2><span data-pagefind-meta="作者">angelo23</span><span class="tags"></span><span class="meta">浏览: 437 · 回复: 12</span></div><div class="tools"><span>本页 13 篇 · 全主题 13 篇</span></div><div data-pagefind-body><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#1 楼主</span><span>2004/10/13 01:15pm</span></div><div class="pc">发信人: skywalker (岁月的童话), 信区: Virus<br>
+标  题: 关于昨天开始爆发的funny.exe MSN蠕虫的清除zz<br>
+发信站: 南京大学小百合站 (Mon Oct 11 19:50:06 2004)<br>
+<br>
+将下列内容copy到记事本中，存为CleanFunny.cmd,并运行，即可。<br>
+<br>
+<br>
+@echo off<br>
+::CleanFunny.cmd<br>
+::清除利用MSN Messenger和QQ传播的蠕虫“funny”的脚本<br>
+::tombkeeper@nsfocus.com<br>
+::2004.10.11<br>
+<br>
+ren %SystemRoot%\system32\IEXPLORE.EXE IEXPLORE.EXE.vir<br>
+ren %SystemRoot%\system32\explorer.exe explorer.exe.vir<br>
+ren %SystemRoot%\system32\userinit32.exe userinit32.exe.vir<br>
+ren %SystemRoot%\rundll32.exe rundll32.exe.vir<br>
+<br>
+type %SystemRoot%\system32\drivers\etc\hosts|find /v &quot;222.89.98.219&quot; &gt; hosts.tmp<br>
+copy /Y hosts.tmp %SystemRoot%\system32\drivers\etc\hosts<br>
+del hosts.tmp<br>
+<br>
+cd /d %temp%<br>
+echo Windows Registry Editor Version 5.00 &gt; CleanFunny1.reg<br>
+echo. &gt;&gt; CleanFunny1.reg<br>
+echo [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogo<br>
+n] &gt;&gt; CleanFunny1.reg<br>
+echo &quot;Userinit&quot;=&quot;%SystemRoot:~0,2%\\%SystemRoot:~3,30%\\system32\\userinit.ex<br>
+e,&quot; &gt;&gt; CleanFunny1.reg<br>
+echo. &gt;&gt; CleanFunny1.reg<br>
+echo [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run] &gt;&gt; Cl<br>
+eanFunny1.reg<br>
+echo &quot;CleanFunny2&quot;=&quot;C:\\CleanFunny2.cmd&quot; &gt;&gt; CleanFunny1.reg<br>
+regedit /s CleanFunny1.reg<br>
+del CleanFunny1.reg<br>
+<br>
+::Create CleanFunny2.cmd<br>
+cd /d C:\<br>
+echo @echo off &gt; CleanFunny2.cmd<br>
+echo del %SystemRoot%\system32\IEXPLORE.EXE.vir &gt;&gt; CleanFunny2.cmd<br>
+echo del %SystemRoot%\system32\explorer.exe.vir &gt;&gt; CleanFunny2.cmd<br>
+echo del %SystemRoot%\system32\userinit32.exe.vir &gt;&gt; CleanFunny2.cmd<br>
+echo del %SystemRoot%\system32\bsfirst2.log &gt;&gt; CleanFunny2.cmd<br>
+echo del %SystemRoot%\rundll32.exe.vir &gt;&gt; CleanFunny2.cmd<br>
+echo echo Windows Registry Editor Version 5.00 ^&gt; C:\CleanFunny2.reg &gt;&gt; Clean<br>
+Funny2.cmd<br>
+echo echo. ^&gt;^&gt; C:\CleanFunny2.reg &gt;&gt; CleanFunny2.cmd<br>
+echo echo [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run] <br>
+^&gt;^&gt; C:\CleanFunny2.reg &gt;&gt; CleanFunny2.cmd<br>
+echo echo &quot;MMSystem&quot;=- ^&gt;^&gt; C:\CleanFunny2.reg &gt;&gt; CleanFunny2.cmd<br>
+echo echo &quot;CleanFunny2&quot;=- ^&gt;^&gt; C:\CleanFunny2.reg &gt;&gt; CleanFunny2.cmd<br>
+echo regedit /s C:\CleanFunny2.reg &gt;&gt; CleanFunny2.cmd<br>
+echo del C:\CleanFunny2.reg &gt;&gt; CleanFunny2.cmd<br>
+echo echo funny蠕虫清除完毕 &gt;&gt; CleanFunny2.cmd<br>
+echo pause &gt;&gt; CleanFunny2.cmd<br>
+echo del C:\CleanFunny2.cmd &gt;&gt; CleanFunny2.cmd<br>
+<br>
+echo 需要重启系统，请按任意键。<br>
+pause<br>
+<br>
+::Reboot<br>
+cd /d %temp%<br>
+echo [version] &gt; reboot.inf<br>
+set inf=InstallHinfSection DefaultInstall<br>
+echo signature=$chicago$ &gt;&gt; reboot.inf<br>
+echo [defaultinstall] &gt;&gt; reboot.inf<br>
+rundll32 setupapi,%inf% 1 %temp%\reboot.inf<br>
+del reboot.inf <br>
+ <br>
+<br>
+<br>
+<br>
+很多用户在使用了瑞星提供的专用清除工具后，导致系统崩溃。我们对瑞星这种不负责任<br>
+的做法表示遗憾。如果已经不恰当地删除了蠕虫，并导致系统无法正常启动。请按照如下<br>
+步骤进行：<br>
+<br>
+<br>
+1、用Windows 2000（或者Windows XP/2003）安装光盘引导系统，在“欢迎使用安装程序<br>
+”的界面上按“R”键，选择修复。<br>
+<br>
+2、然后按“C”键选择使用故障恢复控制台。<br>
+<br>
+3、键入一个数字，选择某个Windows 安装，通常是“1”。然后输入管理员密码。<br>
+<br>
+4、进入system32目录，输入命令：<br>
+del userinit32.exe<br>
+copy userinit.exe userinit32.exe <br>
+ <br>
+<br>
+<br>
+<br>
+关于这个蠕虫的一些细节：<br>
+<br>
+killer@xfocus ,发表于：2004-10-10 21:02 <br>
+最新MSN蠕虫<br>
+<br>
+最近截获到一MSN蠕虫，我们命名为Worm.MSN.funny.exe，该蠕虫在1010日节点截获数目<br>
+增多，流行趋势明显。<br>
+<br>
+蠕虫基本特征：<br>
+<br>
+名称：Worm.MSN.funny.exe<br>
+原始大小：56,320字节<br>
+压缩形式：aspack 2.12<br>
+脱壳后为：312,832字节<br>
+编写语言：VB<br>
+<br>
+1、蠕虫运行后，会拷贝自身到%windows%下为rundll32.exe，然后运行该拷贝，拷贝自身<br>
+到%system32%下为explorer.exe，然后运行该拷贝，拷贝自身到%system32%下为IEXPLOR<br>
+E.EXE，然后运行该拷贝，拷贝自身到%system32%下为userinit32.exe，同时释放出bsfi<br>
+rst2.log文件。<br>
+<br>
+系统中运行的进程为：<br>
+<br>
+%病毒文件路径%\funny.exe<br>
+c:\windows\system32\explorer.exe<br>
+c:\windows\system32\IEXPLORE.EXE<br>
+c:\windows\rundll32.exe<br>
+<br>
+后三个进程会互相锁定，发现被中止立刻重启病毒进程，因为跟系统文件重名，使得迷惑<br>
+性非常强，通常人会结束病毒的funny.exe进程而忽略其他进程。<br>
+<br>
+2、蠕虫会修改%system32%\drivers\etc\hosts文件，将大量知名门户网站和色情网站的<br>
+地址均指向222.89.98.219这个IP，使得用户在浏览这些网站的时候转而浏览222.89.98.<br>
+219，222.89.98.219IP是http://www.78p.com/所使用的IP，该网站提供上网导航。<br>
+<br>
+<br>
+被修改的HOST文件中的大量网址：<br>
+222.89.98.219 <a href="http://www.wo365.com" target="_blank" rel="noopener">http://www.wo365.com</a><br>
+222.89.98.219 cmfu.com<br>
+222.89.98.219 <a href="http://www.cmfu.com" target="_blank" rel="noopener">http://www.cmfu.com</a><br>
+222.89.98.219 9i0.com<br>
+222.89.98.219 <a href="http://www.9flash.com" target="_blank" rel="noopener">http://www.9flash.com</a><br>
+222.89.98.219 9flash.com<br>
+222.89.98.219 <a href="http://www.nowok.net" target="_blank" rel="noopener">http://www.nowok.net</a><br>
+222.89.98.219 nowok.net<br>
+222.89.98.219 wisa.com.cn<br>
+222.89.98.219 <a href="http://www.sia.com.cn" target="_blank" rel="noopener">http://www.sia.com.cn</a><br>
+222.89.98.219 <a href="http://www.wisa.cn" target="_blank" rel="noopener">http://www.wisa.cn</a><br>
+222.89.98.219 wisa.cn<br>
+...<br>
+<br>
+3、目前该网站已经出现被DOS的迹象，访问出现：<br>
+Connection to server 222.89.98.219 failed (The server is not responding.)<br>
+<br>
+在当日下午3点改网站还能正常访问， 但在7点左右开始无法访问，病毒传播迅速。<br>
+<br>
+4、修改%system32%\wbem\Logs\wbemprox.log<br>
+<br>
+5、蠕虫体内置一些MSN聊天对白:<br>
+一家新开的酒吧，晚上聚聚，这里有介绍%url%,记得给我电话<br>
+朋友，多注意休息啊，可以到这里放松放松哦，%url%<br>
+我们也来俗一把如何，看MM去，%url%，够味！呵呵！<br>
+日本人在南京大屠杀的铁证!坚决抵制日货 %url%<br>
+对中国威胁最大的十个国家!列表 %url%<br>
+《中国农民调查》页页血泪，惊动中央 转自网易，%url%<br>
+<br>
+6、蠕虫会将自身通过MSN传递给MSN好友用户。<br>
+<br>
+7、采用多种启动方式启动：<br>
+<br>
+在HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run 下建立MMSy<br>
+stem，<br>
+键值:c:\windows\rund1132.exe &quot;c:\windows\system32\mmsystem.dll&quot;&quot;, RunDll32<br>
+<br>
+此键值定时检查是否存在，不存在就建立，会在注册表中建立两次。<br>
+<br>
+在HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon 下<br>
+，修改原键Userinit，原键值为的键值为c:\windows\system32\userinit.exe修改为c:\<br>
+windows\system32\userinit32.exe<br>
+<br>
+<br>
+8、手工清除改病毒办法:<br>
+终止如下进程：<br>
+%windows%\rundll32.exe<br>
+%system32%\IEXPLORE.EXE<br>
+%system32%\explorer.exe<br>
+%system32%\userinit32.exe<br>
+<br>
+删除病毒生成的bsfirst2.log文件，修复病毒修改的%system32%\drivers\etc\hosts文件<br>
+和%system32%\wbem\Logs\wbemprox.log，恢复蠕虫修改的注册表对应键。<br>
+<br>
+9、此外蠕虫会查%windows%\iSpeed.exe 是否存在，在蠕虫启动后会循环检查c:\killme<br>
+.cmd，c:\stop.cmd文件是否存在。估计是蠕虫作者用来本地测试控制的脚本，在蠕虫体<br>
+内发现类似调试控制脚本，<br>
+<br>
+1.bat:<br>
+<br>
+:START<br>
+del <br>
+if exist <br>
+GOGO START<br>
+<br>
+10、程序其它信息：<br>
+<br>
+作者在程序属性中认定该版本为3.00.0023,产品名称为：bsVirus，通过反编译，得知作<br>
+者编程新建窗体Caption为Form1 ,显示属性为Visible=False，主窗口名FMain，图标为w<br>
+indows XP中的我的电脑的图标。另外因为程序编写的问题，该程序在一些电脑上运行会<br>
+弹出报错对话框。<br>
+<br>
+11、关于病毒作者：<br>
+病毒修改HOSTS文件把众多网站指向一个导航站点，不排除该站长为宣传网站而编写的蠕<br>
+虫，也不排除有恶意攻击者采用这类方式对该站达到DOS攻击目的。通过病毒体内置的中<br>
+文和站点多为中文站，可以证明该作者来自大陆。<br>
+<br>
+目前各反病毒公司尚无法查杀该病毒，估计明天XX又要开始大肆炒作了，赫赫。 </div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#2 楼</span><span>2004/10/13 01:20pm</span></div><div class="pc">瑞星当时很快的就给出了专杀工具，然而用了之后会出现系统无法登陆的现象<br>
+瑞星对此评价<br>
+<a href="http://it.rising.com.cn/newSite/Channels/info/security/security/200410/12-101417120.htm" target="_blank" rel="noopener">http://it.rising.com.cn/newSite/Channels/info/security/security/200410/12-101417120.htm</a><br>
+<div class="quote">根据瑞星技术部门的分析，该病毒通过QQ和MSN发送大量的垃圾信息和“funny.exe”病毒文件，<b>同时用病毒文件替换系统文件，造成某些用户重启机器之后无法正常开机</b>，给用户带来了非常大的困扰。</div><br>
+事实上如果去瑞星看看<br>
+<a href="http://it.rising.com.cn/service/technology/RS_MSN.htm" target="_blank" rel="noopener">http://it.rising.com.cn/service/technology/RS_MSN.htm</a><br>
+那个专杀工具有1。0和1。1版之分。。。。<br>
+当时瑞星都没有经过测试，就直接发布了，这才导致了开机错误，一登录即注销。-_-||</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#3 楼</span><span>2004/10/13 01:21pm</span></div><div class="pc">不过还得b4一下自己，这边不少人是因为我的疏忽而中毒的。。。&gt;_&lt;</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>第一人称</b></div><div class="ut">虔诚的诗人</div><div class="av"><img src="../avatars/b5dad2bbc8cbb3c6.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5124</b> 篇<br>注册: 2004/05/10</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#4 楼</span><span>2004/10/13 09:16pm</span></div><div class="pc">你不仅专业, 而且很负责任的说!<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我没有意志</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>水煮的青蛙</b><span class="role smo">总版主</span></div><div class="av"><img src="../avatars/cbaed6f3b5c4c7e0cddc.gif" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips10.gif" alt="">等级: 终极天王 [荣誉]</div><div class="in">发帖: <b>9465</b> 篇<br>注册: 2004/04/15</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#5 楼</span><span>2004/10/14 04:34am</span></div><div class="pc">不懂，连接不到msn的问题我也有，上面说可能和那个病毒有关系么？<br>
+但是我没中那个病毒呀，不过倒是用瑞星的软件查过一次</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.mainlandhku.com/cgi-bin/attachment.cgi?forum=3&amp;topic=828&amp;postno=1&amp;name=9_1115577801&amp;type=.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#6 楼</span><span>2004/10/14 05:10am</span></div><div class="pc"><a href="http://dl.pconline.com.cn/html/1/0/dlid=13350&amp;dltypeid=1&amp;pn=0&amp;.html" target="_blank" rel="noopener">http://dl.pconline.com.cn/html/1/0/dlid=13350&amp;dltypeid=1&amp;pn=0&amp;.html</a><br>
+不要再用瑞星的了。。。我今天又因为瑞星的破玩意儿（虽然似乎是1。1版的）给坑了。。。<br>
+金山的这个应该会没有问题了</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>shixingyou</b></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>3</b> 篇<br>注册: 2005/01/11</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#7 楼</span><span>2005/01/11 07:14pm</span></div><div class="pc"><div class="quote">事实上如果去瑞星看看<br>
+<a href="http://it.rising.com.cn/service/technology/RS_MSN.htm" target="_blank" rel="noopener">http://it.rising.com.cn/service/technology/RS_MSN.htm</a><br>
+那个专杀工具有1。0和1。1版之分。。。。<br>
+当时瑞星都没有经过测试，就直接发布了，这才导致了开机错误，一登录即注销。-_-||</div><br>
+<div class="quote">开机错误，一登录即注销。-_-||</div><br>
+最近刚碰到这个问题，请问高手怎么解决？（不重装系统）</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#8 楼</span><span>2005/01/11 07:20pm</span></div><div class="pc">google一下吧，忘了。。</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>shixingyou</b></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>3</b> 篇<br>注册: 2005/01/11</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#9 楼</span><span>2005/01/11 07:33pm</span></div><div class="pc">麻烦斑竹阿，google不到结果啊</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>第一人称</b></div><div class="ut">虔诚的诗人</div><div class="av"><img src="../avatars/b5dad2bbc8cbb3c6.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5124</b> 篇<br>注册: 2004/05/10</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#10 楼</span><span>2005/01/11 08:13pm</span></div><div class="pc">一家新开的酒吧，晚上聚聚，这里有介绍%url%,记得给我电话<br>
+朋友，多注意休息啊，可以到这里放松放松哦，%url%<br>
+我们也来俗一把如何，看MM去，%url%，够味！呵呵！<br>
+日本人在南京大屠杀的铁证!坚决抵制日货 %url%<br>
+对中国威胁最大的十个国家!列表 %url%<br>
+《中国农民调查》页页血泪，惊动中央 转自网易，%url%<br>
+<br>
+ft</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我没有意志</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#11 楼</span><span>2005/01/11 08:51pm</span></div><div class="pc"><div class="quote"><b>下面引用由<u>shixingyou</u>在 <i>2005/01/11 07:33pm</i> 发表的内容：</b><br>
+麻烦斑竹阿，google不到结果啊</div><br>
+google不到结果我把脑袋砍下来给你当凳子坐</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>shixingyou</b></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>3</b> 篇<br>注册: 2005/01/11</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#12 楼</span><span>2005/01/12 09:57am</span></div><div class="pc"><div class="quote">google不到结果我把脑袋砍下来给你当凳子坐</div><br>
+google的结果是要修复或者重做系统，机子里也没有系统备份，没有软驱、光驱坏了，是ibm的主机跟显示器连到一块的netvista机子，换光驱很麻烦，所以才低声下气找斑竹！</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#13 楼</span><span>2005/01/12 10:24am</span></div><div class="pc">ft。。。不早说。。。<br>
+上策，换光驱<br>
+中策，把硬盘拆下来。。。<br>
+其它的我就想不到了</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table></div><div class="tnav"><a href="../f4/t238.html">← 上一主题: [求助]我在北京上不去香港一个网站！求助！！！！</a><a href="../f4/t235.html">下一主题: [求助]签名档的怎么贴图片 (无内容) →</a></div>
+</div>
+<footer class="foot">由 2005-08-25 的 LeoBBS 备份生成 · 5798 个主题 · 150755 篇帖子<br>只读存档，不能注册、登录或发帖 · 原论坛程序 LeoBBS X © 雷傲科技</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

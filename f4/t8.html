@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>来自火星的算pi程序 - Run Run Shaw Building</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/site/favicon.ico">
+</head>
+<body>
+<header class="top"><div class="wrap topbar"><a class="logo" href="../index.html"><img src="../assets/img/site/mainlogo.gif" alt="港大论坛" width="170" height="60"></a><div class="brand"><h1>港大论坛 <small>存档</small></h1><p>2004 – 2005 · LeoBBS X · 只读</p></div><nav class="main"><a href="../index.html">首页</a><a href="../search.html">搜索</a><a href="../about.html">关于存档</a></nav></div></header>
+<div class="wrap">
+
+<div class="crumb"><a href="../index.html">港大论坛</a> → <a href="../index.html#c1">HKU</a> → <a href="../f4/index.html">Run Run Shaw Building</a> → <b>来自火星的算pi程序</b></div><div class="tobar"><h2 data-pagefind-meta="title">来自火星的算pi程序</h2><span data-pagefind-meta="作者">kanex</span><span class="tags"></span><span class="meta">浏览: 240 · 回复: 6</span></div><div class="tools"><span>本页 7 篇 · 全主题 7 篇</span></div><div data-pagefind-body><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#1 楼主</span><span>2004/04/24 12:03am</span></div><div class="pc">一、源程序<br>
+本文分析下面这个很流行的计算PI的小程序。下面这个程序初看起来似乎摸不到头<br>
+脑，<br>
+不过不用担心，当你读完本文的时候就能够基本读懂它了。<br>
+程序一：很牛的计算Pi的程序<br>
+int a=10000,b,c=2800,d,e,f[2801],g;<br>
+main() {<br>
+ for(;b-c;)<br>
+    f[b++]=a/5;<br>
+ for(;d=0,g=c*2;c -=14,printf(&quot;%.4d&quot;,e+d/a),e=d%a)<br>
+    for(b=c; d+=f[b]*a,f[b]=d%--g,d/=g--,--b; d*=b);<br>
+}<br>
+二、数学公式<br>
+数学家们研究了数不清的方法来计算PI,这个程序所用的公式如下：<br>
+          1          2          3                    k<br>
+pi = 2 + --- * (2 + --- * (2 + --- * (2 + ...  (2 + ---- * (2 + ... )).<br>
+..)))<br>
+<br>
+          3          5          7                   2k+1<br>
+至于这个公式为什么能够计算出PI，已经超出了本文的能力范围。<br>
+下面要做的事情就是要分析清楚程序是如何实现这个公式的。<br>
+我们先来验证一下这个公式：<br>
+程序二：Pi公式验证程序<br>
+#include &quot;stdio.h&quot;<br>
+void main()<br>
+{<br>
+   float pi=2;<br>
+   int  i;<br>
+   for(i=100;i&gt;=1;i--)<br>
+      pi=pi*(float)i/(2*i+1)+2;<br>
+   printf(&quot;%f\n&quot;,pi);<br>
+   getchar();<br>
+}<br>
+上面这个程序的结果是3.141593。<br>
+三、程序展开<br>
+在正式分析程序之前，我们需要对程序一进行一下展开。我们可以看出程序一都是<br>
+使用<br>
+for循环来完成计算的，这样做虽然可以使得程序短小，但是却很难读懂。根据<br>
+for循环<br>
+的运行顺序，我们可以把它展开为如下while循环的程序：<br>
+程序三：for转换为while之后的程序<br>
+int a=10000,b,c=2800,d,e,f[2801],g;<br>
+main() {<br>
+ int i;<br>
+ for(i=0;i&lt;c;i++)<br>
+     f[i]=a/5;<br>
+ while(c!=0)<br>
+     {<br>
+         d=0;<br>
+         g=c*2;<br>
+         b=c;<br>
+         while(1)<br>
+            {<br>
+                d=d+f[b]*a;<br>
+                g--;<br>
+                f[b]=d%g;<br>
+                d=d/g;<br>
+                g--;<br>
+                b--;<br>
+                if(b==0) break;<br>
+                d=d*b;<br>
+            }<br>
+         c=c-14;<br>
+         printf(&quot;%.4d&quot;,e+d/a);<br>
+         e=d%a;<br>
+    }<br>
+}<br>
+注：<br>
+for([1];[2];[3]) {[4];}<br>
+的运行顺序是[1],[2],[4],[3]。如果有逗号操作符，例如：d=0,g=c*2，则先运行<br>
+d=0,<br>
+然后运行g=c*2,并且最终的结果是最后一个表达式的值，也就是这里的c*2。<br>
+下面我们就针对展开后的程序来分析。<br>
+四、程序分析<br>
+要想计算出无限精度的PI，我们需要上述的迭代公式运行无数次，并且其中每个分<br>
+数也<br>
+是完全精确的，这在计算机中自然是无法实现的。那么基本实现思想就是迭代足够<br>
+多次<br>
+，并且每个分数也足够精确，这样就能够计算出PI的前n位来。上面这个程序计算<br>
+800位<br>
+，迭代公式一共迭代2800次。<br>
+int a=10000,b,c=2800,d,e,f[2801],g;<br>
+这句话中的2800就是迭代次数。<br>
+由于float或者double的精度远远不够，因此程序中使用整数类型（实际是长整型<br>
+），分<br>
+段运算（每次计算4位）。我们可以看到输出语句 printf(&quot;%.4d&quot;,e+d/a); 其中<br>
+%.4就是<br>
+把计算出来的4位输出，我们看到c每次减少14（ c=c-14;），而c的初始大小为<br>
+2800，因<br>
+此一共就分了200段运算，并且每次输出4位，所以一共输出了800位。<br>
+由于使用整型数运算，因此有必要乘上一个系数，在这个程序中系数为1000，也就<br>
+是说<br>
+，公式如下：<br>
+               1          2          3                    k<br>
+1000*pi = 2k+ --- * (2k+ --- * (2k+ --- * (2k+ ...  (2k+ ---- * (2k+ ...<br>
+ )).<br>
+..)))<br>
+               3          5          7                   2k+1<br>
+这里的2k表示2000，也就是f[2801]数组初始化以后的数据,a=10000,a/5=2000,所<br>
+以下面<br>
+的程序把f中的每个元素都赋值为2000：<br>
+ for(i=0;i&lt;c;i++)<br>
+     f[i]=a/5;<br>
+你可能会觉得奇怪，为什么这里要把一个常数储存到数组中去，请继续往下看。<br>
+我们先来跟踪一下程序的运行：<br>
+ while(c!=0)  假设这是第一次运行，c=2800，为迭代次数<br>
+     {<br>
+         d=0;<br>
+         g=c*2;  这里的g是用来做k/(2k+1)中的分子<br>
+         b=c;    这里的b是用来做k/(2k+1)中的分子<br>
+         while(1)<br>
+            {<br>
+                d=d+f[b]*a; f中的所有的值都为2000，这里在计算时又把系数<br>
+扩大了<br>
+a=10000倍。<br>
+<br>
+                                            这样做的目的稍候介绍，你可以<br>
+看到<br>
+输出的时候是d/a,所以这不影<br>
+                        计算<br>
+                g--;<br>
+                f[b]=d%g; 先不管这一行<br>
+                d=d/g;   第一次运行的g为2*2799+1，你可以看到g做了分母<br>
+                g--;<br>
+                b--;<br>
+                if(b==0) break;<br>
+                d=d*b; 这里的b为2799，可以看到d做了分子。<br>
+            }<br>
+         c=c-14;<br>
+         printf(&quot;%.4d&quot;,e+d/a);<br>
+         e=d%a;<br>
+    }<br>
+只需要粗略的看看上面的程序，我们就大概知道它的确是使用的那个迭代公式来计<br>
+算Pi<br>
+的了，不过不知道到现在为止你是否明白了f数组的用处。如果没有明白，请继续<br>
+阅读。<br>
+<br>
+d=d/g,这一行的目的是除以2k+1，我们知道之所以程序无法精确计算的原因就是这<br>
+个除<br>
+法。即使用浮点数，答案也是不够精确的，因此直接用来计算800位的Pi是不可能<br>
+的。那<br>
+么不精确的成分在哪里？很明显：就是那个余数d%g。程序用f数组把这个误差储存<br>
+起来<br>
+，再下次计算的时候使用。现在你也应该知道为什么d=d+f[b]*a;中间需要乘上a了<br>
+吧。<br>
+把分子扩大之后，才好把误差精确的算出来。<br>
+d如果不乘10000这个系数，则其值为2000，那么运行d=d/g；则是<br>
+2000/(2*2799+1)，这<br>
+种整数的除法答案为0，根本无法迭代下去了。<br>
+现在我们知道程序就是把余数储存起来，作为下次迭代的时候的参数，那么为什么<br>
+这么<br>
+做就可以使得下次迭代出来的结果为<br>
+接下来的4位数呢？<br>
+这实际上和我们在纸上作除法很类似：<br>
+       0142<br>
+    /——------<br>
+ 7 /   1<br>
+       10<br>
+        7<br>
+---------------<br>
+        30<br>
+    28<br>
+---------------<br>
+         20<br>
+         14<br>
+---------------<br>
+          60<br>
+     .....<br>
+我们可以发现，在做除法的时候，我们通常把余数扩大之后再来计算，f中既然储<br>
+存的是<br>
+余数，而f[b]*a;则正好把这个余数扩大了a倍，然后如此循环下去，可以计算到任<br>
+意精<br>
+度。<br>
+这里要说明的是，事实上每次计算出来的d并不一定只有4位数，例如第一次计算的<br>
+时候<br>
+，d的值为31415926，输出4位时候，把低四位的值储存在e中间，e=d%a，也就是<br>
+5926。<br>
+<br>
+最后，这个c=c-14不太好理解。事实上没有这条语句，程序计算出来的仍然正确。<br>
+只是<br>
+因为如果迭代2800次，无论分数如何精确，最后Pi的精度只能够达到800。<br>
+你可以把程序改为如下形式尝试一下：<br>
+ for(i=0;i&lt;800;i++)<br>
+     {<br>
+         d=0;<br>
+         g=c*2;<br>
+         b=c;<br>
+         while(1)<br>
+            {<br>
+                d=d+f[b]*a;<br>
+                g--;<br>
+                f[b]=d%g;<br>
+                d=d/g;<br>
+                g--;<br>
+                b--;<br>
+                if(b==0) break;<br>
+                d=d*b;<br>
+            }<br>
+        // c=c-14; 不要这句话。<br>
+         printf(&quot;%.4d&quot;,e+d/a);<br>
+         e=d%a;<br>
+    }<br>
+最后的答案仍然正确。<br>
+不过我们可以看到内循环的次数是c次，也就是说每次迭代计算c次。而每次计算后<br>
+续位<br>
+数的时候，迭代次数减少14，而不影响精度。为什么会这样，我没有研究。另外最<br>
+后的<br>
+e+d/a,和e=d/a的作用就由读者自己考虑吧。<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>zijie</b><span class="role rz">认证会员</span></div><div class="av"><img src="../avatars/7a696a6965.gif" alt="" width="100" height="96"></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>53</b> 篇<br>注册: 2004/04/18</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#2 楼</span><span>2004/04/25 02:58pm</span></div><div class="pc">-_-!!!</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>penty</b><span class="role rz">认证会员</span></div><div class="av"><img src="../avatars/70656e7479.jpg" alt="" width="100" height="101"></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>75</b> 篇<br>注册: 2004/06/03</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#3 楼</span><span>2004/06/11 09:43am</span></div><div class="pc">Pascal入门教程就有这个例子的<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">I love liv..</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>西岸海盗</b></div><div class="av"><img src="../avatars/cef7b0b6baa3b5c1.gif" alt="" width="70" height="70"></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>15</b> 篇<br>注册: 2004/06/26</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#4 楼</span><span>2004/06/26 03:32am</span></div><div class="pc">不错</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.xeonet.china001.com/xfile.php?xname=7RKVD01&amp;fname=zzjz.jpg" class="ext" loading="lazy" referrerpolicy="no-referrer"> <br><font color="red">免费网站申请地址::<a target="_blank" rel="noopener" href="http://www.xeonet.china001.com/">http://www.xeonet.china001.com/</a> <br> <br>一步一脚印:<a target="_blank" rel="noopener" href="http://xeonstudio.home.sunbo.net">http://xeonstudio.home.sunbo.net</a></font> <br> <br></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>超超</b><span class="role rz">认证会员</span></div><div class="av"><img src="../avatars/b3acb3ac.jpg" alt="" width="96" height="120"></div><div class="rk"><img src="../assets/img/pips/pips5.gif" alt="">等级: 风云使者</div><div class="in">发帖: <b>447</b> 篇<br>注册: 2004/08/26</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#5 楼</span><span>2004/09/07 04:18pm</span></div><div class="pc">偶的c学了一半因为决定来港大就不学了。看不太懂<br>
+pascal当年倒是学过几年。</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#6 楼</span><span>2004/09/07 10:16pm</span></div><div class="pc"><div class="quote"><b>下面引用由<u>penty</u>在 <i>2004/06/11 09:43am</i> 发表的内容：</b><br>
+Pascal入门教程就有这个例子的</div><br>
+<br>
+我不信。</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>第一人称</b></div><div class="ut">虔诚的诗人</div><div class="av"><img src="../avatars/b5dad2bbc8cbb3c6.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5124</b> 篇<br>注册: 2004/05/10</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#7 楼</span><span>2004/09/17 11:45pm</span></div><div class="pc">见到过吧, 但是不是自己想出来的<br>
+没有那个大脑</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我没有意志</div></td></tr></table></div><div class="tnav"><a href="../f4/t147.html">← 上一主题: 必须VPN才能用MSN和GOOGLE, 烦</a><a href="../f4/t141.html">下一主题: 看到一張wow的壁紙覺得還不錯 →</a></div>
+</div>
+<footer class="foot">由 2005-08-25 的 LeoBBS 备份生成 · 5798 个主题 · 150755 篇帖子<br>只读存档，不能注册、登录或发帖 · 原论坛程序 LeoBBS X © 雷傲科技</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

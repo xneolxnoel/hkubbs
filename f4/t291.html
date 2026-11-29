@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[转帖]一个简单的灌水机 - Run Run Shaw Building</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/site/favicon.ico">
+</head>
+<body>
+<header class="top"><div class="wrap topbar"><a class="logo" href="../index.html"><img src="../assets/img/site/mainlogo.gif" alt="港大论坛" width="170" height="60"></a><div class="brand"><h1>港大论坛 <small>存档</small></h1><p>2004 – 2005 · LeoBBS X · 只读</p></div><nav class="main"><a href="../index.html">首页</a><a href="../search.html">搜索</a><a href="../about.html">关于存档</a></nav></div></header>
+<div class="wrap">
+
+<div class="crumb"><a href="../index.html">港大论坛</a> → <a href="../index.html#c1">HKU</a> → <a href="../f4/index.html">Run Run Shaw Building</a> → <b>[转帖]一个简单的灌水机</b></div><div class="tobar"><h2 data-pagefind-meta="title">[转帖]一个简单的灌水机</h2><span data-pagefind-meta="作者">圣约血镰</span><span class="tags"></span><span class="meta">浏览: 75 · 回复: 8</span></div><div class="tools"><span>本页 9 篇 · 全主题 9 篇</span></div><div data-pagefind-body><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>圣约血镰</b><span class="role rz">认证会员</span></div><div class="ut">天照大神</div><div class="av"><img class="ext" src="http://web.hku.hk/~h0399970/pictures/ab.bmp" alt="" referrerpolicy="no-referrer" loading="lazy"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5736</b> 篇<br>注册: 2004/04/16</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#1 楼主</span><span>2005/04/11 02:38am</span></div><div class="pc"><span class="editnote">[这个贴子最后由圣约血镰在 2005/04/11 02:42am 第 2 次编辑]</span><br>
+<br>
+Code如下:<br>
+<br>
+import java.net.*;<br>
+import java.io.*;<br>
+import java.util.*;<br>
+import HTTPClient.*;<br>
+<br>
+class WebRequester{<br>
+  private static InputStream istr = null;<br>
+  private static OutputStream ostr = null;<br>
+  private static NVPair form_data[];<br>
+  private static HTTPConnection httpCon;<br>
+  private static HTTPResponse rsp;<br>
+  private static String host;<br>
+  private static WebRequester instance;<br>
+  private WebRequester(){<br>
+  }<br>
+  public static WebRequester getInstance(){<br>
+    if(instance==null){<br>
+      instance = new WebRequester();<br>
+    }<br>
+    return instance;<br>
+  }<br>
+  public static String request(HTTPConnection connection,String pathName,String method,NVPair form_data[]) {<br>
+    try{<br>
+       httpCon = connection;<br>
+       if(method.toLowerCase().equals(&quot;get&quot;)){<br>
+         if(form_data!=null)<br>
+           rsp = httpCon.Get(pathName, form_data);<br>
+         else<br>
+           rsp = httpCon.Get(pathName);<br>
+       }<br>
+      else{<br>
+         if(form_data!=null)<br>
+           rsp = httpCon.Post(pathName, form_data);<br>
+         else<br>
+           rsp = httpCon.Post(pathName);<br>
+       }<br>
+      istr = rsp.getInputStream();<br>
+      BufferedReader reader = new BufferedReader(new InputStreamReader(istr));<br>
+      String line;<br>
+      StringBuffer result = new StringBuffer();<br>
+      while ((line = reader.readLine()) != null) {<br>
+        result.append(line + System.getProperty(&quot;line.separator&quot;));<br>
+      }<br>
+      return result.toString();<br>
+    } catch(Exception e){<br>
+    }<br>
+ return &quot;&quot;;<br>
+  }<br>
+}<br>
+<br>
+<br>
+public class Flood<br>
+{<br>
+ private HTTPConnection connection;<br>
+ public Flood(){<br>
+ <br>
+   getConnection(&quot;sitename.com&quot;,80);<br>
+ }<br>
+  public void releaseConnection(){<br>
+    if(connection!=null){<br>
+      connection.stop();<br>
+      connection = null;<br>
+    }<br>
+  }<br>
+  public HTTPClient.HTTPConnection getConnection(String hostName,int port){<br>
+     if(connection==null){<br>
+       try{<br>
+         connection = new HTTPClient.HTTPConnection(hostName,port);<br>
+         HTTPClient.CookieModule.setCookiePolicyHandler(null);<br>
+         connection.addDefaultModule(Class.forName(&quot;HTTPClient.CookieModule&quot;), 1);<br>
+         connection.addModule(Class.forName(&quot;HTTPClient.RedirectionModule&quot;),2);<br>
+       }catch(Exception e){<br>
+         e.printStackTrace();<br>
+       }<br>
+     }<br>
+     return connection;<br>
+  }<br>
+ <br>
+ public void post(String subject,String body){<br>
+    NVPair[] form_data = new NVPair[5];<br>
+    form_data[0] = new NVPair(&quot;forumID&quot;,&quot;87&quot;);<br>
+    form_data[1] = new NVPair(&quot;subject&quot;,subject);<br>
+    form_data[2] = new NVPair(&quot;classifier&quot;,&quot;-1&quot;);<br>
+    form_data[3] = new NVPair(&quot;body&quot;,body);<br>
+    form_data[4] = new NVPair(&quot;doPost&quot;,&quot; 发 表 &quot;);<br>
+ WebRequester.getInstance().request(connection,&quot;post!post.jspa&quot;,&quot;post&quot;,form_data);<br>
+ <br>
+ }<br>
+ public void reply(String thread,String subject,String body){<br>
+    //提交表单需要多少项，查看回复页面表单可以获得<br>
+    NVPair[] form_data = new NVPair[7];<br>
+    form_data[0] = new NVPair(&quot;forumID&quot;,&quot;87&quot;);<br>
+    form_data[1] = new NVPair(&quot;subject&quot;,subject);<br>
+    form_data[2] = new NVPair(&quot;classifier&quot;,&quot;-1&quot;);<br>
+    form_data[3] = new NVPair(&quot;body&quot;,body);<br>
+    form_data[4] = new NVPair(&quot;reply&quot;,&quot;true&quot;);<br>
+    form_data[5] = new NVPair(&quot;threadID&quot;,thread);<br>
+    form_data[6] = new NVPair(&quot;doPost&quot;,&quot; 发 表 &quot;);<br>
+ WebRequester.getInstance().request(connection,&quot;post!post.jspa&quot;,&quot;post&quot;,form_data);<br>
+ <br>
+ }<br>
+ public void finish(){<br>
+   releaseConnection();<br>
+ }<br>
+  public void login(){<br>
+<br>
+    WebRequester wr = WebRequester.getInstance();<br>
+    NVPair[] form_data = new NVPair[4];<br>
+    //对应登陆需要的表单字段填写<br>
+    form_data[0] = new NVPair(&quot;formUsername&quot;,&quot;user&quot;);<br>
+    form_data[1] = new NVPair(&quot;formPassword&quot;,&quot;pass&quot;);<br>
+    form_data[2] = new NVPair(&quot;formLogins cript&quot;,&quot;sitename.com/loginuser.jsp&quot;);<br>
+    form_data[3] = new NVPair(&quot;forumLogin&quot;,&quot;Y&quot;);<br>
+    //提交到指定登陆页面<br>
+    wr.request(connection,&quot;cgi-bin/gzhome/registration/LoginUser1.jsp&quot;,&quot;post&quot;,form_data);<br>
+    //假如重定向，必须用该链接再次请求新的页面<br>
+    wr.request(connection,&quot;loginuser.jsp&quot;,&quot;get&quot;,null);<br>
+    wr.request(connection,&quot;index.jspa&quot;,&quot;get&quot;,null);<br>
+  }<br>
+<br>
+<br>
+  public static void main(String[] args)<br>
+  {   <br>
+   try{<br>
+    Flood f=new Flood();<br>
+     f.login();<br>
+     //post一个新主题，id由系统自己产生<br>
+     //f.post(&quot;friends&quot;,&quot;剧本&quot;);<br>
+     //得到某个主题id，进行指定数量的跟帖<br>
+     for(int i=0;i&lt;50;i++){<br>
+        f.reply(&quot;67145&quot;,&quot;Re: 警告：在线朋友发言又少了，望奔走相告&quot;,&quot;洪水来了&quot;);<br>
+     }<br>
+   /*如下是读取某个文件每一行文字作为回帖进行灌水<br>
+   <span style="color:red">BufferedReader br = new BufferedReader(new FileReader(&quot;E:\\movie\\101-105\\Friends - 1x04 - TOW George Stephanopoulos.CHN.srt&quot;));            <br>
+   StringBuffer sb = new StringBuffer();<br>
+   String t = null;<br>
+   int counter=0;<br>
+   while((t=br.readLine())!=null){<br>
+    if(t.length()==0){<br>
+      //System.out.println(sb.toString());<br>
+         //System.out.println(&quot;====&quot;);<br>
+     counter++;<br>
+     f.reply(&quot;66617&quot;,&quot;&quot; + counter,sb.toString());<br>
+     sb.delete(0,sb.length());<br>
+    }<br>
+    sb.append(t + &quot;\n&quot;); </span><br>
+   <br>
+   }*/<br>
+   f.finish();<br>
+  }catch(Exception e){<br>
+    e.printStackTrace();<br>
+  }<br>
+  }<br>
+}<br>
+<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">龙背2全武器收集,三周目最终BOSS战暂时放弃.... <br>Basara全武具收集进入收官阶段.... <br>暑假大作基本扫荡完毕,影心3就算了吧....</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>圣约血镰</b><span class="role rz">认证会员</span></div><div class="ut">天照大神</div><div class="av"><img class="ext" src="http://web.hku.hk/~h0399970/pictures/ab.bmp" alt="" referrerpolicy="no-referrer" loading="lazy"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5736</b> 篇<br>注册: 2004/04/16</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#2 楼</span><span>2005/04/11 02:44am</span></div><div class="pc">红色那段满绝的，读取一个Friends的某一集的字幕文件作为灌水内容。<br>
+前面那段for loop就比较没创意了</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">龙背2全武器收集,三周目最终BOSS战暂时放弃.... <br>Basara全武具收集进入收官阶段.... <br>暑假大作基本扫荡完毕,影心3就算了吧....</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>bahamut</b><span class="role mo">版主</span></div><div class="ut">掌管大法师之塔的版主</div><div class="av"><img src="../avatars/626168616d7574.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips7.gif" alt="">等级: 精灵使</div><div class="in">发帖: <b>2760</b> 篇<br>注册: 2004/04/16</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#3 楼</span><span>2005/04/11 02:51am</span></div><div class="pc">去年暑假想做個灌水機的。。</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.5d5y.com/bbs/UploadFile/2005-3/200532722424634.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"> <br>a heart full of pain/head full of stress/handle of anger/held in my chest/uphill struggle/blood,sweat and tears/nothing to gain/everything to fear</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>leon</b><span class="role rz">认证会员</span></div><div class="av"><img src="../avatars/6c656f6e.jpg" alt="" width="100" height="74"></div><div class="rk"><img src="../assets/img/pips/pips6.gif" alt="">等级: 大天使</div><div class="in">发帖: <b>2552</b> 篇<br>注册: 2004/04/14</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#4 楼</span><span>2005/04/11 07:38am</span></div><div class="pc">能通过图灵测试的灌水机不知道什么时候能出来。。。到时候世界就混乱了</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>第一人称</b></div><div class="ut">虔诚的诗人</div><div class="av"><img src="../avatars/b5dad2bbc8cbb3c6.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5124</b> 篇<br>注册: 2004/05/10</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#5 楼</span><span>2005/04/11 02:53pm</span></div><div class="pc">到时候就没人去了</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我没有意志</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#6 楼</span><span>2005/04/11 06:26pm</span></div><div class="pc">不用那么麻烦，回复空白（引用）、“顶”“哦”“沙发”等就可以了。</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>圣约血镰</b><span class="role rz">认证会员</span></div><div class="ut">天照大神</div><div class="av"><img class="ext" src="http://web.hku.hk/~h0399970/pictures/ab.bmp" alt="" referrerpolicy="no-referrer" loading="lazy"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5736</b> 篇<br>注册: 2004/04/16</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#7 楼</span><span>2005/04/12 09:47pm</span></div><div class="pc">还有&quot;哈哈哈哈&quot;<br>
+这个不能少</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">龙背2全武器收集,三周目最终BOSS战暂时放弃.... <br>Basara全武具收集进入收官阶段.... <br>暑假大作基本扫荡完毕,影心3就算了吧....</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>水煮的青蛙</b><span class="role smo">总版主</span></div><div class="av"><img src="../avatars/cbaed6f3b5c4c7e0cddc.gif" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips10.gif" alt="">等级: 终极天王 [荣誉]</div><div class="in">发帖: <b>9465</b> 篇<br>注册: 2004/04/15</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#8 楼</span><span>2005/04/12 09:54pm</span></div><div class="pc">那个读script的想法的确有趣的有趣的</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.mainlandhku.com/cgi-bin/attachment.cgi?forum=3&amp;topic=828&amp;postno=1&amp;name=9_1115577801&amp;type=.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>shadow42</b><span class="role rz">认证会员</span></div><div class="ut">King</div><div class="av"><img src="../avatars/736861646f773432.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips7.gif" alt="">等级: 精灵使</div><div class="in">发帖: <b>8210</b> 篇<br>注册: 2004/12/07</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#9 楼</span><span>2005/04/13 01:21pm</span></div><div class="pc">有的BBS限制最起码要有6个字节的回帖之类的，那&quot;顶&quot;什么的就不行了</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">I am Shadow <br>|可以|坚强|可以|脆弱| <br></div></td></tr></table></div><div class="tnav"><a href="../f4/t292.html">← 上一主题: msn机器人下电子书</a><a href="../f4/t286.html">下一主题: 看中一台笔记本 →</a></div>
+</div>
+<footer class="foot">由 2005-08-25 的 LeoBBS 备份生成 · 5798 个主题 · 150755 篇帖子<br>只读存档，不能注册、登录或发帖 · 原论坛程序 LeoBBS X © 雷傲科技</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[转帖]理论计算机科学漫谈 by Sir - Main Library</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/site/favicon.ico">
+</head>
+<body>
+<header class="top"><div class="wrap topbar"><a class="logo" href="../index.html"><img src="../assets/img/site/mainlogo.gif" alt="港大论坛" width="170" height="60"></a><div class="brand"><h1>港大论坛 <small>存档</small></h1><p>2004 – 2005 · LeoBBS X · 只读</p></div><nav class="main"><a href="../index.html">首页</a><a href="../search.html">搜索</a><a href="../about.html">关于存档</a></nav></div></header>
+<div class="wrap">
+
+<div class="crumb"><a href="../index.html">港大论坛</a> → <a href="../index.html#c1">HKU</a> → <a href="../f2/index.html">Main Library</a> → <b>[转帖]理论计算机科学漫谈 by Sir</b></div><div class="tobar"><h2 data-pagefind-meta="title">[转帖]理论计算机科学漫谈 by Sir</h2><span data-pagefind-meta="作者">angelo23</span><span class="tags"></span><span class="meta">浏览: 90 · 回复: 0</span></div><div class="tools"><span>本页 1 篇 · 全主题 1 篇</span></div><div data-pagefind-body><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#1 楼主</span><span>2004/12/18 12:03am</span></div><div class="pc">计算机科学和数学的关系有点奇怪。二三十年以前，计算机科学基本上还是数学的一个分<br>
+支。而现在，计算机科学拥有广泛的研究领域和众多的研究人员，在很多方面反过来推动<br>
+数学发展，从某种意义上可以说是孩子长得比妈妈还高了。<br>
+<br>
+但不管怎么样，这个孩子身上始终流着母亲的血液。这血液是the mathematical underpi<br>
+nning of computer science(计算机科学的数学基础)，-- 也就是理论计算机科学。<br>
+<br>
+现代计算机科学和数学的另一个交叉是计算数学/数值分析/科学计算，传统上不包含在理<br>
+论计算机科学以内。所以本文对计算数学全部予以忽略。<br>
+<br>
+最常和理论计算机科学放在一起的一个词是什么？答：离散数学。这两者的关系是如此密<br>
+切，以至于它们在不少场合下成为同义词。<br>
+<br>
+传统上，数学是以分析为中心的。数学系的同学要学习三四个学期的数学分析，然后是复<br>
+变，实变，泛函等等。实变和泛函被很多人认为是现代数学的入门。在物理，化学，工程<br>
+上应用的，也以分析为主。<br>
+<br>
+随着计算机科学的出现，一些以前不太受到重视的数学分支突然重要起来。人们发现，这<br>
+些分支处理的数学对象与传统的分析有明显的区别：分析研究的对象是连续的，因而微分<br>
+，积分成为基本的运算；而这些分支研究的对象是离散的，因而很少有机会进行此类的计<br>
+算。人们从而称这些分支为“离散数学”。“离散数学”的名字越来越响亮，最后导致以<br>
+分析为中心的传统数学分支被相对称为“连续数学”。<br>
+<br>
+离散数学经过几十年发展，基本上稳定下来。一般认为，离散数学包含以下学科：<br>
+<br>
+1) 集合论，数理逻辑与元数学。这是整个数学的基础，也是计算机科学的基础。<br>
+<br>
+2) 图论，算法图论；组合数学，组合算法。计算机科学，尤其是理论计算机科学的核心是<br>
+算法，而大量的算法建立在图和组合的基础上。<br>
+<br>
+3) 抽象代数。代数是无所不在的，本来在数学中就非常重要。在计算机科学中，人们惊讶<br>
+地发现代数竟然有如此之多的应用。<br>
+<br>
+但是，理论计算机科学仅仅就是在数学的上面加上“离散”的帽子这么简单吗？一直到大<br>
+约十几年前，终于有一位大师告诉我们：不是。<br>
+<br>
+D.E.Knuth(他有多伟大，我想不用我废话了)在Stanford开设了一门全新的课程Concrete <br>
+Mathematics。 Concrete这个词在这里有两层含义：<br>
+<br>
+第一，针对abstract而言。Knuth认为，传统数学研究的对象过于抽象，导致对具体的问题<br>
+关心不够。他抱怨说，在研究中他需要的数学往往并不存在，所以他只能自己去创造一些<br>
+数学。为了直接面向应用的需要，他要提倡“具体”的数学。<br>
+<br>
+在这里我做一点简单的解释。例如在集合论中，数学家关心的都是最根本的问题--公理系<br>
+统的各种性质之类。而一些具体集合的性质，各种常见集合，关系，映射都是什么样的，<br>
+数学家觉得并不重要。然而，在计算机科学中应用的，恰恰就是这些具体的东西。Knuth能<br>
+够首先看到这一点，不愧为当世计算机第一人。<br>
+<br>
+第二，Concrete是Continuous(连续)加上discrete(离散)。不管连续数学还是离散数学，<br>
+都是有用的数学！<br>
+<br>
+前面主要是从数学角度来看的。从计算机角度来看，理论计算机科学目前主要的研究领域<br>
+包括：可计算性理论，算法设计与复杂性分析，密码学与信息安全，分布式计算理论，并<br>
+行计算理论，网络理论，生物信息计算，计算几何学，程序语言理论等等。这些领域互相<br>
+交叉，而且新的课题在不断提出，所以很难理出一个头绪来。<br>
+下面随便举一些例子。<br>
+<br>
+由于应用需求的推动，密码学现在成为研究的热点。密码学建立在数论(尤其是计算数论)<br>
+，代数，信息论，概率论和随机过程的基础上，有时也用到图论和组合学等。<br>
+<br>
+很多人以为密码学就是加密解密，而加密就是用一个函数把数据打乱。这就大错特错了。<br>
+现代密码学至少包含以下层次的内容：<br>
+<br>
+第一，密码学的基础。例如，分解一个大数真的很困难吗？能否有一般的工具证明协议正<br>
+确？<br>
+<br>
+第二，密码学的基本课题。例如，比以前更好的单向函数，签名协议等。<br>
+<br>
+第三，密码学的高级问题。例如，零知识证明的长度，秘密分享的方法。<br>
+<br>
+第四，密码学的新应用。例如，数字现金，叛徒追踪等。<br>
+<br>
+<br>
+在分布式系统中，也有很多重要的理论问题。<br>
+<br>
+例如，进程之间的同步，互斥协议。一个经典的结果是：在通信信道不可靠时，没有确定<br>
+型算法能实现进程间协同。所以，改进TCP三次握手几乎没有意义。<br>
+<br>
+例如时序问题。常用的一种序是因果序，但因果序直到不久前才有一个理论上的结果....<br>
+..<br>
+<br>
+例如，死锁没有实用的方法能完美地对付。<br>
+<br>
+例如,......<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table></div><div class="tnav"><a href="../f2/t280.html">← 上一主题: [转帖]胡侃学习计算机--理论之外 by Sir</a><a href="../f2/t275.html">下一主题: 祝神仙姐姐生日快乐 →</a></div>
+</div>
+<footer class="foot">由 2005-08-25 的 LeoBBS 备份生成 · 5798 个主题 · 150755 篇帖子<br>只读存档，不能注册、登录或发帖 · 原论坛程序 LeoBBS X © 雷傲科技</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

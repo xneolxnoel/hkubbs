@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[伎俩醒目]：如何破解不让使用鼠标右键的网站 - Run Run Shaw Building</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/site/favicon.ico">
+</head>
+<body>
+<header class="top"><div class="wrap topbar"><a class="logo" href="../index.html"><img src="../assets/img/site/mainlogo.gif" alt="港大论坛" width="170" height="60"></a><div class="brand"><h1>港大论坛 <small>存档</small></h1><p>2004 – 2005 · LeoBBS X · 只读</p></div><nav class="main"><a href="../index.html">首页</a><a href="../search.html">搜索</a><a href="../about.html">关于存档</a></nav></div></header>
+<div class="wrap">
+
+<div class="crumb"><a href="../index.html">港大论坛</a> → <a href="../index.html#c1">HKU</a> → <a href="../f4/index.html">Run Run Shaw Building</a> → <b>[伎俩醒目]：如何破解不让使用鼠标右键的网站</b></div><div class="tobar"><h2 data-pagefind-meta="title">[伎俩醒目]：如何破解不让使用鼠标右键的网站</h2><span data-pagefind-meta="作者">rommelfox</span><span class="tags"></span><span class="meta">浏览: 266 · 回复: 12</span></div><div class="tools"><span>本页 13 篇 · 全主题 13 篇</span></div><div data-pagefind-body><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>rommelfox</b><span class="role mo">版主</span></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 大法师</div><div class="in">发帖: <b>10648</b> 篇<br>注册: 2004/04/16</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#1 楼主</span><span>2004/10/25 04:40pm</span></div><div class="pc">现在有好多网站不能使用鼠标右键，当你点击右键时就弹出一个窗口说些莫名其妙的话。当你看到网页上有精美图片或者精彩文字想保存时，一按鼠标右键就弹出那个窗口，很是讨厌。 <br>
+<br>
+其实这只是利用JAVA语言实现的一个很简单的锁住鼠标右键的功能，同样也很简单就能使它失效，具体做法如下： <br>
+<br>
+1：在页面目标上按下鼠标右键，弹出窗口，这是不要松开右键。 <br>
+<br>
+2： 将鼠标移到窗口的确定按钮上，同时按下左键。 <br>
+<br>
+3：现松开鼠标左键，这时窗口消失。 <br>
+<br>
+4：再将鼠标移到目标上松开鼠标右键，OK，你想要得功能全出来了。 <br>
+<br>
+近来又发现一种锁住鼠标右键的网站。在这种网站你一点鼠标右键就出现添加到收藏夹的窗口，用以上的方法不能破解，因为你用鼠标左键点取消的同时旧失去了右键的目标的焦点，不过要破也不难，如下方法： <br>
+<br>
+1：在目标上电鼠标右键 ，出现添加到收藏夹的窗口，这时不要松开右键，也不要移动鼠标。 <br>
+<br>
+2：使用键盘的TAB键，移动焦点到取消按扭上。按下空格键，窗口消失。 <br>
+<br>
+3：松开右键，OK,你要得功能全出来了 <br>
+<br>
+　 <br>
+<br>
+另外一篇： <br>
+<br>
+蔽置了右键,你有什么好办法?&quot; <br>
+<br>
+　　结果这一下子就前后用了差不多三个月的时间去研究了一下.现在差不多是到了总结的时候了.不过由于html先下载的硬盘里再运行的特性,所以本文得出的结果是现时html是不能完全蔽置右键的. <br>
+<br>
+<br>
+<br>
+　　对了,那就是蔽置右键的JavaScript. <br>
+<br>
+　　但为什么要用到这段代码哪? <br>
+<br>
+　　那当然就是不想给我们看html页面的源代码了. <br>
+<br>
+　　什么? <br>
+<br>
+　　本来碰到蔽置右键的,一般的说法都是关JAVA,保存到硬盘再看,到Temporary Internet Files文件夹里去找等等...... <br>
+<br>
+　　但好像都太麻烦了吧? <br>
+<br>
+　　是的,那么用菜单查看(Alt+v)--源文件(Alt+c)可以了吧? <br>
+<br>
+　　但那样弄个框架(frame)不就你只能看这个框架页的源代码吗? <br>
+<br>
+　　但我可以看了框架页的源代码再去找我要看的那页的URL地址的,再...... <br>
+<br>
+　　停停停!你这不是又饶回老路去了?还是一样麻烦!看样子你还是不行啊. <br>
+<br>
+　　那你再看看前面的那段JavaScript呀! <br>
+<br>
+　　嗯? <br>
+(button==2)就是右键,那么(button==1)就是左键,(button==3)也就是两键同按.现在还没把左键蔽掉了. <br>
+<br>
+　　哦,我试试,哎.到真是的.但左键和两键同按有什么用? <br>
+<br>
+　　好好好,我教你.你先按下左键,不要放开啊,再按右键放开右键.你看看? <br>
+<br>
+　　哈,真灵! <br>
+<br>
+　　还有更灵的了,嘿嘿*^_^* <br>
+<br>
+　　还有? <br>
+<br>
+　　你按Shift+F10看看? <br>
+<br>
+　　啊?这也行的啊! <br>
+<br>
+　　嘿嘿*^_^* <br>
+<br>
+　　还有嘛? <br>
+<br>
+　　那就是在你键盘最下面一排从左数到右的第七个键...... <br>
+<br>
+　　哦,到是不差,但我又想问问上面那些办法能不能蔽置掉? <br>
+<br>
+　　能,如果是按左键右键的可以把两键同按蔽置掉. <br>
+<br>
+　　哦,那还有快捷键了? <br>
+<br>
+　　那就把键盘也蔽置!而且再用个window.open给你来个三无的窗. <br>
+<br>
+　　啊?那怎么办?那又要回到Temporary Internet Files文件夹里去找了? <br>
+<br>
+　　不不不,先别急,先谈谈怎么找出他那个三无页的URL. <br>
+<br>
+　　哦. <br>
+一般你可以找个软件查看一下你port80的连接,但好像麻烦了一点,其实最最简单的就是把你IE窗口上在最左上角的那个超文本(html文件)图标用鼠标拖到你另一个浏览窗口的地址栏上,要不拖到桌面上看看? <br>
+<br>
+　　嗯,知道了他的URL我就能告别了他的三无窗口了,但他如果弄个框架怎么办? <br>
+<br>
+　　这下就要用到最最绝的几个手法了,嘿嘿*^_^* <br>
+<br>
+　　那到要听听了. <br>
+<br>
+　　1.关键要手快.在页面还没读出来前,当然主要是在那段JavaScript没有读出来前,先把右键点出来. <br>
+<br>
+　　2.在滚动条上做文章.在滚动条上按左键不放,按右键不放,把指针拉进页面,放开左键,放开右键.这个手法要练习练习才能收发自如的.而且我发现一定要在蔽置的对话框出现过后才行. <br>
+<br>
+　　3.在对话框上做文章.右键把对话框弹出,右键不放或在对话框上再按住右键也可,用左键取消对话框,放开右键,OK.还可以方法同前,用空格和Enter键取消对话框后放开右键,这主要还是在弹出对话框时是什么也不蔽置的.这可以说是对话框的BUG吧. <br>
+<br>
+　　嘿嘿*^_^*这三招我想肯定够用了. </div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">生命在于折腾。</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#2 楼</span><span>2004/10/25 06:37pm</span></div><div class="pc">直接看源码最好拉，看熟了就直接在源码里找下载地址的</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#3 楼</span><span>2004/10/26 03:12am</span></div><div class="pc">Maxthon可以直接破。</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>bahamut</b><span class="role mo">版主</span></div><div class="ut">掌管大法师之塔的版主</div><div class="av"><img src="../avatars/626168616d7574.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips7.gif" alt="">等级: 精灵使</div><div class="in">发帖: <b>2760</b> 篇<br>注册: 2004/04/16</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#4 楼</span><span>2004/10/27 12:31am</span></div><div class="pc"><div class="quote"><b>下面引用由<u>angelo23</u>在 <i>2004/10/25 06:37pm</i> 发表的内容：</b><br>
+直接看源码最好拉，看熟了就直接在源码里找下载地址的</div><br>
+<div class="quote"><b>下面引用由<u>kanex</u>在 <i>2004/10/26 03:12am</i> 发表的内容：</b><br>
+Maxthon还带看源代码的插件</div><br>
+<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.5d5y.com/bbs/UploadFile/2005-3/200532722424634.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"> <br>a heart full of pain/head full of stress/handle of anger/held in my chest/uphill struggle/blood,sweat and tears/nothing to gain/everything to fear</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>mildseven</b><span class="role rz">认证会员</span></div><div class="ut">Diablo II Hardcore</div><div class="av"><img src="../avatars/6d696c64736576656e.gif" alt="" width="100" height="120"></div><div class="rk"><img src="../assets/img/pips/pips7.gif" alt="">等级: 精灵使</div><div class="in">发帖: <b>3627</b> 篇<br>注册: 2004/06/21</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#5 楼</span><span>2004/10/27 04:05pm</span></div><div class="pc">综上所述：maxthon</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">向钱走.......打死不回头.... <br>日ban夜ban，blizzard疯了。。。。</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>owl</b><span class="role rz">认证会员</span></div><div class="ut">会变魔法的小王子</div><div class="av"><img src="../avatars/6f776c.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips4.gif" alt="">等级: 精灵王</div><div class="in">发帖: <b>627</b> 篇<br>注册: 2004/10/01</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#6 楼</span><span>2004/10/27 08:51pm</span></div><div class="pc">严重同意！很久没见到这么好的软件了~</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我不要蟒蛇吞大象，我要一只小绵羊。</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>第一人称</b></div><div class="ut">虔诚的诗人</div><div class="av"><img src="../avatars/b5dad2bbc8cbb3c6.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5124</b> 篇<br>注册: 2004/05/10</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#7 楼</span><span>2004/10/29 10:05pm</span></div><div class="pc">好好!<br>
+就看懂了前面两段, 后面的那个什么嘻嘻哈哈的那么麻烦</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我没有意志</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>水煮的青蛙</b><span class="role smo">总版主</span></div><div class="av"><img src="../avatars/cbaed6f3b5c4c7e0cddc.gif" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips10.gif" alt="">等级: 终极天王 [荣誉]</div><div class="in">发帖: <b>9465</b> 篇<br>注册: 2004/04/15</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#8 楼</span><span>2004/10/30 01:47am</span></div><div class="pc"><div class="quote"><b>下面引用由<u>angelo23</u>在 <i>2004/10/25 06:37pm</i> 发表的内容：</b><br>
+直接看源码最好拉，看熟了就直接在源码里找下载地址的</div><br>
+老大，前提是看熟了</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.mainlandhku.com/cgi-bin/attachment.cgi?forum=3&amp;topic=828&amp;postno=1&amp;name=9_1115577801&amp;type=.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>水煮的青蛙</b><span class="role smo">总版主</span></div><div class="av"><img src="../avatars/cbaed6f3b5c4c7e0cddc.gif" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips10.gif" alt="">等级: 终极天王 [荣誉]</div><div class="in">发帖: <b>9465</b> 篇<br>注册: 2004/04/15</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#9 楼</span><span>2004/10/30 01:47am</span></div><div class="pc">这篇帖子火星得厉害</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.mainlandhku.com/cgi-bin/attachment.cgi?forum=3&amp;topic=828&amp;postno=1&amp;name=9_1115577801&amp;type=.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#10 楼</span><span>2004/10/30 02:14am</span></div><div class="pc">好像我高中还是初中的时候看过的</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#11 楼</span><span>2004/10/30 02:14am</span></div><div class="pc">嗯，to fox，好像是在扬子晚报上看到的</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>rommelfox</b><span class="role mo">版主</span></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 大法师</div><div class="in">发帖: <b>10648</b> 篇<br>注册: 2004/04/16</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#12 楼</span><span>2004/10/30 03:35am</span></div><div class="pc">其实我是老是忘掉，贴在这里好找^^</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">生命在于折腾。</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>bahamut</b><span class="role mo">版主</span></div><div class="ut">掌管大法师之塔的版主</div><div class="av"><img src="../avatars/626168616d7574.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips7.gif" alt="">等级: 精灵使</div><div class="in">发帖: <b>2760</b> 篇<br>注册: 2004/04/16</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#13 楼</span><span>2004/10/31 12:08am</span></div><div class="pc"><div class="quote"><b>下面引用由<u>水煮的青蛙</u>在 <i>2004/10/30 01:47am</i> 发表的内容：</b><br>
+老大，前提是看熟了</div><br>
+可以ctrl + f搜索你要的那个文件的后缀</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.5d5y.com/bbs/UploadFile/2005-3/200532722424634.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"> <br>a heart full of pain/head full of stress/handle of anger/held in my chest/uphill struggle/blood,sweat and tears/nothing to gain/everything to fear</div></td></tr></table></div><div class="tnav"><a href="../f4/t202.html">← 上一主题: 裝了簡體版的東東可是顯示出來是亂碼怎麽辦？</a><a href="../f4/t198.html">下一主题: [求助]谁能帮我把qq给上了啊？？ →</a></div>
+</div>
+<footer class="foot">由 2005-08-25 的 LeoBBS 备份生成 · 5798 个主题 · 150755 篇帖子<br>只读存档，不能注册、登录或发帖 · 原论坛程序 LeoBBS X © 雷傲科技</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

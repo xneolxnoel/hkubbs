@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[转帖]追mm算法 - Run Run Shaw Building</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/site/favicon.ico">
+</head>
+<body>
+<header class="top"><div class="wrap topbar"><a class="logo" href="../index.html"><img src="../assets/img/site/mainlogo.gif" alt="港大论坛" width="170" height="60"></a><div class="brand"><h1>港大论坛 <small>存档</small></h1><p>2004 – 2005 · LeoBBS X · 只读</p></div><nav class="main"><a href="../index.html">首页</a><a href="../search.html">搜索</a><a href="../about.html">关于存档</a></nav></div></header>
+<div class="wrap">
+
+<div class="crumb"><a href="../index.html">港大论坛</a> → <a href="../index.html#c1">HKU</a> → <a href="../f4/index.html">Run Run Shaw Building</a> → <b>[转帖]追mm算法</b></div><div class="tobar"><h2 data-pagefind-meta="title">[转帖]追mm算法</h2><span data-pagefind-meta="作者">angelo23</span><span class="tags"></span><span class="meta">浏览: 100 · 回复: 2</span></div><div class="tools"><span>本页 3 篇 · 全主题 3 篇</span></div><div data-pagefind-body><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#1 楼主</span><span>2004/05/08 11:11am</span></div><div class="pc">发信人: htam (海獭们), 信区: HNSDFZ <br>
+标  题: [转载] 追mm算法，刚刚写着玩的 <br>
+发信站: 一塌糊涂 BBS (Fri May  7 00:00:29 2004), 本站(ytht.net) <br>
+<br>
+【 以下文字转载自 joke 讨论区 】 <br>
+【 原文由 pigpc 于 Thu Apr 29 21:14:51 2004 发表 】 <br>
+<br>
+追mm系列算法哦。 <br>
+<br>
+####################### <br>
+超级忠厚老实的 <br>
+<br>
+#define TIMEOUT 10000 <br>
+int getMM() <br>
+{ <br>
+MM myMM; <br>
+//追名字为MMname的mm,这是阻塞操作。在TIMEOUT时间内不会 <br>
+//接受其他的mm。TIMEOUT的值视忠厚程度而定。 <br>
+//超时或者未遂返回负整数， <br>
+if(myMM=connect_mm(MMname,TIMEOUT)) <br>
+{ <br>
+//从此深入交往幸福的生活着，moving~~&gt;&lt;~~~~~ <br>
+happyLife(myMM); <br>
+} <br>
+else <br>
+{ <br>
+sleep(10000) //追不到，悲痛欲绝ing... <br>
+exit(0);//诶，算了，受打击了，不追了， <br>
+} <br>
+<br>
+return 1; <br>
+} <br>
+<br>
+####################### <br>
+点评：这样忠厚老实追法效率非常低，只对给点mm尝试连接，并且阻塞IO导致大部分时间<br>
+ <br>
+都在等待中。而一次挫折讲导致毁灭性打击。oh，my god <br>
+<br>
+<br>
+####################### <br>
+这是比较务实的追法 <br>
+<br>
+int getMM() <br>
+{ <br>
+MM myMM; <br>
+int pid，ppid; <br>
+//做人不要那么死板嘛，一点点多线程也可以的拉 <br>
+//fork()一个 <br>
+pid=fork(); <br>
+<br>
+if(pid==0) <br>
+{ <br>
+//子进程看看有没有mm看上我啊，纳了算了 <br>
+while(!(myMM=accept_mm(MMaddress))) <br>
+{ <br>
+//有mm了就不追其他mm了，做人要厚道 <br>
+//杀掉追mm的父进程 <br>
+ppid=getppid(); <br>
+kill(ppid,SIGKILL); <br>
+//好好生活 <br>
+happyLife(myMM); <br>
+} <br>
+} <br>
+//父进程继续追mm <br>
+getMM_once_and_once_again: <br>
+if(myMM=connect_mm(MMname,TIMEOUT)) <br>
+{ <br>
+//当然不能再接受其他mm了，杀掉子进程 <br>
+kill(pid,SIGKILL); <br>
+//从此深入交往幸福的生活着，moving~~&gt;&lt;~~~~~ <br>
+happyLife(myMM); <br>
+} <br>
+else <br>
+{ <br>
+sleep(10); //稍微悲痛一下，以后再战 <br>
+} <br>
+<br>
+//谁说不能goto?继续继续 <br>
+goto getMM_once_and_once_again; <br>
+return 1; <br>
+} <br>
+########################### <br>
+ 恩，这样可以不。不伤人品，咔咔。 <br>
+<br>
+<br>
+################################### <br>
+这个是饥渴的追法哦 <br>
+<br>
+#define MAXMM 100 <br>
+#define NODELAY <br>
+<br>
+int getMM() <br>
+{ <br>
+MM myMM[MAXMM]; <br>
+int pid,i=0; <br>
+<br>
+//追名字为MMname的mm,NODELY参数指定非阻塞操作。 <br>
+//可以同时接受许多mm。 <br>
+<br>
+while(i&lt;MAXMM) <br>
+{ <br>
+if(myMM[i]=connect_mm(MMname,NODELY)) <br>
+{ <br>
+//哈，追到一个 <br>
+i++ <br>
+//多线程的生活，哈哈 <br>
+pid=fork() <br>
+//fork()一个子线程和第i个mm过日子，哈哈 <br>
+if(pid==0) happyLife_withMM_i(myMM[i]); <br>
+//不耽误继续追其他的 <br>
+else  continue; <br>
+} <br>
+} <br>
+//精力体力不及啊。超过可以承受的mm数了。撤......... <br>
+<br>
+return 1; <br>
+} <br>
+<br>
+############################## <br>
+超级无耻卑鄙下流追法 <br>
+<br>
+#define MAXMM 10000000000 <br>
+<br>
+int getMM() <br>
+{ <br>
+MM myMM[MAXMM]; <br>
+MMname MMlist[MAXMM]; <br>
+<br>
+//生命不息，mm不止，追妞无止境 <br>
+while(1) <br>
+{ <br>
+if(myMM[i]=connect_mm(MMname,NODELY)) <br>
+{ <br>
+//哦？搞定一个 <br>
+i++ <br>
+//一定要多线程 <br>
+<br>
+pid=fork() <br>
+//fork()一个子线程和第i个mm交往，哈哈 <br>
+<br>
+if(pid==0) <br>
+{ <br>
+<br>
+//看看偶的mm认不认识什么其他ppmm啊～ <br>
+//加到偶的候补名单 <br>
+getMM_List_from(myMM[i],MMlist); <br>
+<br>
+//再开多线程，跟这些mm也联络联络啊 <br>
+if(fork()==0){connect_more_mm(MMlist,NODELY)；} <br>
+<br>
+//同时和新追到的mm happy的生活一哈嘛 <br>
+happyLife_withMM_i(myMM[i]); <br>
+} <br>
+<br>
+//同时不耽误继续追其他的 <br>
+<br>
+else  continue; <br>
+} <br>
+} <br>
+<br>
+//永远不会停止，除非我挂了. <br>
+return 1; <br>
+} <br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>水煮的青蛙</b><span class="role smo">总版主</span></div><div class="av"><img src="../avatars/cbaed6f3b5c4c7e0cddc.gif" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips10.gif" alt="">等级: 终极天王 [荣誉]</div><div class="in">发帖: <b>9465</b> 篇<br>注册: 2004/04/15</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#2 楼</span><span>2004/05/08 12:45pm</span></div><div class="pc">牛人，而且附带解释，浅显易懂，查错也方便</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.mainlandhku.com/cgi-bin/attachment.cgi?forum=3&amp;topic=828&amp;postno=1&amp;name=9_1115577801&amp;type=.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#3 楼</span><span>2004/05/09 12:43pm</span></div><div class="pc">hehe，从winsock例程改的</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table></div><div class="tnav"><a href="../f4/t23.html">← 上一主题: 带笔记本电脑去香港用，XP要换成繁体中文版吗？</a><a href="../f4/t18.html">下一主题: 好多人中的病毒，大家看看 →</a></div>
+</div>
+<footer class="foot">由 2005-08-25 的 LeoBBS 备份生成 · 5798 个主题 · 150755 篇帖子<br>只读存档，不能注册、登录或发帖 · 原论坛程序 LeoBBS X © 雷傲科技</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

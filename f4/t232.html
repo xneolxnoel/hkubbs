@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[转帖]警惕：你的反3721设置被反修改了没有？ - Run Run Shaw Building</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/site/favicon.ico">
+</head>
+<body>
+<header class="top"><div class="wrap topbar"><a class="logo" href="../index.html"><img src="../assets/img/site/mainlogo.gif" alt="港大论坛" width="170" height="60"></a><div class="brand"><h1>港大论坛 <small>存档</small></h1><p>2004 – 2005 · LeoBBS X · 只读</p></div><nav class="main"><a href="../index.html">首页</a><a href="../search.html">搜索</a><a href="../about.html">关于存档</a></nav></div></header>
+<div class="wrap">
+
+<div class="crumb"><a href="../index.html">港大论坛</a> → <a href="../index.html#c1">HKU</a> → <a href="../f4/index.html">Run Run Shaw Building</a> → <b>[转帖]警惕：你的反3721设置被反修改了没有？</b></div><div class="tobar"><h2 data-pagefind-meta="title">[转帖]警惕：你的反3721设置被反修改了没有？</h2><span data-pagefind-meta="作者">angelo23</span><span class="tags"></span><span class="meta">浏览: 87 · 回复: 6</span></div><div class="tools"><span>本页 7 篇 · 全主题 7 篇</span></div><div data-pagefind-body><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>angelo23</b><span class="role mo">版主</span></div><div class="av"><img src="../avatars/616e67656c6f3233.jpg" alt="" width="80" height="120"></div><div class="rk"><img src="../assets/img/pips/pips9.gif" alt="">等级: 法王</div><div class="in">发帖: <b>14282</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#1 楼主</span><span>2005/01/02 08:07pm</span></div><div class="pc">发信人: enykee(不放过成功概率即使是0.00001的尝试机会), 信区: Hack<br>
+标  题: 警惕：你的反3721设置被反修改了没有？<br>
+发信站: 饮水思源 (2005年01月01日21:26:50 星期六), 站内信件<br>
+<br>
+一直以为我已经做好了反3721控件的措施，但今天我被吓了一跳，但愿你没有。<br>
+<br>
+修改*:\Windows\System32\drivers\etc\hosts文件来阻止3721控件是一个比较有效的方<br>
+式。我很久以前就如此做了。<br>
+<br>
+但是今天，我突然看到我的program files下有个3721的文件夹，吓了我一身冷汗，听说<br>
+这个东西真的装上了，很难反装的！我看了一下这个文件夹的日期，是一个多月前的，<br>
+想想具体的那一天，有朋友过来玩，顺便从xp切换到普通用户给他，没想到这就给装上<br>
+了不？痛恨！<br>
+<br>
+先查了一下程序列表，没有关于3721的，又用IE访问了一下“新浪”，发现直接到了si<br>
+na.com.cn，不过好像是auto.search.msn.com过去再转cns.3721.com才过去的，不知道<br>
+这算不算是已经装了3721，于是我<br>
+到网上查3721的特征，说什么cns*.dll和一些注册表的项，发现都没有。最后发现好像网<br>
+上介绍的3721的网址多了几个，于是我决定把那几个地址添加到hosts文件中，一打开，<br>
+吓了一惊，竟然这个文件被修改了！变成：<br>
+0.0.0.0     www.3721,com <br>
+0.0.0.0     cnsmin.3721,com <br>
+0.0.0.0     download.3721,com<br>
+对应的3721后面的“点”变成了“逗号”！<br>
+我一想，不对！我从来没有做个这个修改，而且我还有相对应的备份，也可以看出这个<br>
+“逗号”是后来改的。我第一反应是“我的机器被黑了”或“我的机器给人留了后门”<br>
+。不甘心，查了一下该文件的修改日期，竟然就是3721的文件夹的创建日期！！<br>
+<br>
+后来，我花了些时间来确认我的机器上确实没有3721控件的介入（有也无所谓啦，我用m<br>
+ozilla了），然后再猜想这就hosts文件为什么是这个样子。猜想如下：<br>
+<br>
+我的同学在用普通用户中使用IE，顺手点了那个3721控件的“是”，3721安装，并拷贝<br>
+文件到program files，还试图往系统注册一些dll和往注册表写入对应的键值。但是由<br>
+于是普通用户而没有权限而失效，接着3721因为具有要彻底驻留系统的特性，而同时还<br>
+发现了我的hosts文件有反3721的特性，便对该文件作了修改，就是上面看到的“逗号”<br>
+，还真够意思，改成“逗号”想骗过人的眼睛。结果就是这个样子了。<br>
+为什么我已经有了对3721的地址控制还是会出现有3721控件窗口跳出而给无知的同学点<br>
+击“是”的机会呢？我猜想是该3721控件的地址是在assistant.3721.co或者其他3721的<br>
+地址上，而我的hosts久未更新，导致问题出现。<br>
+<br>
+<br>
+终于自己见识了3721的“有意思”的软件，它真所谓无孔不入啊。<br>
+<br>
+<br>
+警惕：如果你的hosts不是封锁所有3721的话，你说不定就存在被人在3721控件上点击“<br>
+是”的机会。然后你的hosts就会被3721所反修改。我现在的hosts如下，不知道有没有<br>
+更为有效的hosts:<br>
+<br>
+127.0.0.1       localhost<br>
+0.0.0.0     <a href="http://www.3721.com" target="_blank" rel="noopener">www.3721.com</a> <br>
+0.0.0.0     cnsmin.3721.com <br>
+0.0.0.0     download.3721.com<br>
+0.0.0.0     union.3721.com<br>
+0.0.0.0     3721.net<br>
+0.0.0.0     address.3721.com<br>
+0.0.0.0     assistant.3721.com <br>
+0.0.0.0     ad.sina.com.cn<br>
+0.0.0.0     ad2.sina.com.cn<br>
+0.0.0.0     ad3.sina.com.cn<br>
+0.0.0.0     ad.4sina.com.cn <br>
+0.0.0.0     ad.doubleclick.net<br>
+<br>
+谢谢</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我们的生命太短 <br>来不及见证那些遥远到令人恍惚的词语 <br>比如天长地久 海角天涯 碧落黄泉 沧海桑田 <br>所以 要活下去 <br></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>第一人称</b></div><div class="ut">虔诚的诗人</div><div class="av"><img src="../avatars/b5dad2bbc8cbb3c6.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5124</b> 篇<br>注册: 2004/05/10</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#2 楼</span><span>2005/01/02 08:12pm</span></div><div class="pc">俨然一个病毒嘛</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">我没有意志</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>shadow42</b><span class="role rz">认证会员</span></div><div class="ut">King</div><div class="av"><img src="../avatars/736861646f773432.jpg" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips7.gif" alt="">等级: 精灵使</div><div class="in">发帖: <b>8210</b> 篇<br>注册: 2004/12/07</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#3 楼</span><span>2005/01/02 09:24pm</span></div><div class="pc">太恶心了!!</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">I am Shadow <br>|可以|坚强|可以|脆弱| <br></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>水煮的青蛙</b><span class="role smo">总版主</span></div><div class="av"><img src="../avatars/cbaed6f3b5c4c7e0cddc.gif" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips10.gif" alt="">等级: 终极天王 [荣誉]</div><div class="in">发帖: <b>9465</b> 篇<br>注册: 2004/04/15</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#4 楼</span><span>2005/01/02 10:43pm</span></div><div class="pc">我觉得应该把3721归为病毒呀,太恶了这个东西</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.mainlandhku.com/cgi-bin/attachment.cgi?forum=3&amp;topic=828&amp;postno=1&amp;name=9_1115577801&amp;type=.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>10101110111</b><span class="role smo">总版主</span></div><div class="ut">杀手，冷面的</div><div class="av"><img src="../avatars/3130313031313130313131.jpg" alt="" width="100" height="120"></div><div class="rk"><img src="../assets/img/pips/pips10.gif" alt="">等级: 终极天王 [荣誉]</div><div class="in">发帖: <b>260</b> 篇<br>注册: 2004/04/15</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#5 楼</span><span>2005/01/03 04:04am</span></div><div class="pc">3721已经正式被kaspersky等多款杀毒软件列入病毒库</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">一个天使掠过我的窗前,粉红的翅膀在氤氲的空气显得有些晃动.她急速地变换着位置,活泼,轻灵,急不可耐.我凝视着她的面庞,突然,我记起来,我认识她,我曾经和她很亲密,曾经和她无话不谈...她向着我微笑,然后,转身,张翼,倏然远去,消失在二月冰冷的空气中,轻盈得好像幻化了的色彩.我看着她远去的方向,像一年前一样,潸然泪下...</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>水煮的青蛙</b><span class="role smo">总版主</span></div><div class="av"><img src="../avatars/cbaed6f3b5c4c7e0cddc.gif" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips10.gif" alt="">等级: 终极天王 [荣誉]</div><div class="in">发帖: <b>9465</b> 篇<br>注册: 2004/04/15</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#6 楼</span><span>2005/01/03 07:24am</span></div><div class="pc">如果算病毒的话那个网站应该犯法的吧</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.mainlandhku.com/cgi-bin/attachment.cgi?forum=3&amp;topic=828&amp;postno=1&amp;name=9_1115577801&amp;type=.gif" class="ext" loading="lazy" referrerpolicy="no-referrer"></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#7 楼</span><span>2005/01/04 03:13am</span></div><div class="pc">3721是个大垃圾。</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table></div><div class="tnav"><a href="../f4/t231.html">← 上一主题: 咱们的笔记本能刻盘么?</a><a href="../f4/t233.html">下一主题: [转帖]IBM个人电脑连亏3年半 04年上半年亏1.39亿美元 →</a></div>
+</div>
+<footer class="foot">由 2005-08-25 的 LeoBBS 备份生成 · 5798 个主题 · 150755 篇帖子<br>只读存档，不能注册、登录或发帖 · 原论坛程序 LeoBBS X © 雷傲科技</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

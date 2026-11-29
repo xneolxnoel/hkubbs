@@ -1,0 +1,24 @@
+{
+ "built": "2026-11-29 10:57:56",
+ "backup_date": "2005-08-25",
+ "stats": {
+  "forums": 9,
+  "members": 2062,
+  "topics": 5798,
+  "posts": 150755,
+  "attachments": 1486,
+  "first_post": "2004/04/15",
+  "last_post": "2005/08/25"
+ },
+ "options": {
+  "posts_per_page": 25,
+  "topics_per_page": 50,
+  "site_name": "",
+  "contact": "",
+  "no_avatars": false,
+  "no_signatures": false,
+  "show_location": false,
+  "no_thumbs": false,
+  "search_index": true
+ }
+}

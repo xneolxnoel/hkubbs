@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[求助]关于JAVA的请教！！！急！！ - Run Run Shaw Building</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/site/favicon.ico">
+</head>
+<body>
+<header class="top"><div class="wrap topbar"><a class="logo" href="../index.html"><img src="../assets/img/site/mainlogo.gif" alt="港大论坛" width="170" height="60"></a><div class="brand"><h1>港大论坛 <small>存档</small></h1><p>2004 – 2005 · LeoBBS X · 只读</p></div><nav class="main"><a href="../index.html">首页</a><a href="../search.html">搜索</a><a href="../about.html">关于存档</a></nav></div></header>
+<div class="wrap">
+
+<div class="crumb"><a href="../index.html">港大论坛</a> → <a href="../index.html#c1">HKU</a> → <a href="../f4/index.html">Run Run Shaw Building</a> → <b>[求助]关于JAVA的请教！！！急！！</b></div><div class="tobar"><h2 data-pagefind-meta="title">[求助]关于JAVA的请教！！！急！！</h2><span data-pagefind-meta="作者">737daisy</span><span class="tags"></span><span class="meta">浏览: 301 · 回复: 10</span></div><div class="tools"><span>本页 11 篇 · 全主题 11 篇</span></div><div data-pagefind-body><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>737daisy</b></div><div class="av"><img src="../avatars/3733376461697379.jpg" alt="" width="80" height="80"></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>25</b> 篇<br>注册: 2004/05/06</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#1 楼主</span><span>2004/07/20 05:35pm</span></div><div class="pc">关于JAVA的请教！！！急！！<br>
+<br>
+各位大师，本人对电脑不太精通，最近我妈妈要做外汇，需要JAVA平台进行交易，可是下载完交易平台提供的JAVA插件后，有些网页刚刚打开就自动关闭了，而且打开那个平台也会出现这样的情况，然后桌面上会出现一个log文件。用记事本打开是：<br>
+<br>
+An unexpected exception has been detected in native code outside the VM.<br>
+Unexpected Signal : EXCEPTION_ACCESS_VIOLATION occurred at PC=0x6d1e4554<br>
+Function name=(N/A)<br>
+Library=(N/A)<br>
+<br>
+NOTE: We are unable to locate the function name symbol for the error<br>
+      just occurred. Please refer to release documentation for possible<br>
+      reason and solutions.<br>
+<br>
+<br>
+Current Java thread:<br>
+at sun.awt.font.NativeFontWrapper.getFontMetrics(Native Method)<br>
+at sun.awt.font.FontDesignMetrics.initMatrixAndMetrics(Unknown Source)<br>
+at sun.awt.font.FontDesignMetrics.&lt;init&gt;(Unknown Source)<br>
+at sun.awt.font.FontDesignMetrics.&lt;init&gt;(Unknown Source)<br>
+at sun.awt.SunToolkit.getFontMetrics(Unknown Source)<br>
+at sun.awt.windows.WToolkit.getFontMetrics(Unknown Source)<br>
+at java.awt.Component.getFontMetrics(Unknown Source)<br>
+at javax.swing.text.PlainView.calculateLongestLine(Unknown Source)<br>
+at javax.swing.text.PlainView.updateMetrics(Unknown Source)<br>
+at javax.swing.text.PlainView.updateDamage(Unknown Source)<br>
+at javax.swing.text.PlainView.insertUpdate(Unknown Source)<br>
+at javax.swing.plaf.basic.BasicTextUI$RootView.insertUpdate(Unknown Source)<br>
+at javax.swing.plaf.basic.BasicTextUI$UpdateHandler.insertUpdate(Unknown Source)<br>
+at javax.swing.text.AbstractDocument.fireInsertUpdate(Unknown Source)<br>
+at javax.swing.text.AbstractDocument.insertString(Unknown Source)<br>
+at javax.swing.JTextArea.append(Unknown Source)<br>
+at sun.plugin.ConsoleWindow$19.run(Unknown Source)<br>
+at java.awt.event.InvocationEvent.dispatch(Unknown Source)<br>
+at java.awt.EventQueue.dispatchEvent(Unknown Source)<br>
+at java.awt.EventDispatchThread.pumpOneEventForHierarchy(Unknown Source)<br>
+at java.awt.EventDispatchThread.pumpEventsForHierarchy(Unknown Source)<br>
+at java.awt.EventDispatchThread.pumpEvents(Unknown Source)<br>
+at java.awt.EventDispatchThread.run(Unknown Source)<br>
+<br>
+Dynamic libraries:<br>
+0x7CBC0000 - 0x7CBDD000  C:\WINDOWS\SYSTEM\IMAGEHLP.DLL<br>
+<br>
+Local Time = Tue Jul 20 17:22:04 2004<br>
+Elapsed Time = 0<br>
+#<br>
+# The exception above was detected in native code outside the VM<br>
+#<br>
+# Java VM: Java HotSpot(TM) Client VM (1.3.1_09-b03 mixed mode)<br>
+#<br>
+<br>
+如果想打开那些打不开的网页，只能把JAVA删了。有些人说JAVA可能会和瑞星或防火墙什么的有冲突。我想请教一下各位电脑高手这到底是怎么回事？如果有的软件和JAVA冲突，那么是什么软件呢？谢谢各位！！！<br>
+<br>
+</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>kanex</b><span class="role mo">版主</span></div><div class="ut">整天胡说八道的版主</div><div class="av"><img src="../avatars/6b616e6578.png" alt="" width="100" height="100"></div><div class="rk"><img src="../assets/img/pips/pips8.gif" alt="">等级: 法师</div><div class="in">发帖: <b>5434</b> 篇<br>注册: 2004/04/17</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#2 楼</span><span>2004/07/20 11:19pm</span></div><div class="pc">IMAGEHLP.DLL有问题。</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">细推物理须行乐`何用浮名绊此身`</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>penty</b><span class="role rz">认证会员</span></div><div class="av"><img src="../avatars/70656e7479.jpg" alt="" width="100" height="101"></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>75</b> 篇<br>注册: 2004/06/03</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#3 楼</span><span>2004/07/21 09:55am</span></div><div class="pc"><span class="editnote">[这个贴子最后由penty在 2004/07/21 09:56am 第 1 次编辑]</span><br>
+<br>
+I recommend installing a third-party Java product. To resolve the issue, you may try to install Java VM from Sun Microsystems. For your convenience, I have included the useful addresses below:<br>
+<br>
+Sun Java VM Download site:<br>
+<a href="http://www.java.com/en/download/manual.jsp" target="_blank" rel="noopener">http://www.java.com/en/download/manual.jsp</a><br>
+<br>
+Installation Instruction:<br>
+<a href="http://www.java.com/en/download/help/win_manual.jsp" target="_blank" rel="noopener">http://www.java.com/en/download/help/win_manual.jsp</a><br>
+<br>
+If the problem still exists or you have any further questions regarding this issue, please feel free to let me know.<br>
+<br>
+v-jtan@microsoft.com<br>
+</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">I love liv..</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>737daisy</b></div><div class="av"><img src="../avatars/3733376461697379.jpg" alt="" width="80" height="80"></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>25</b> 篇<br>注册: 2004/05/06</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#4 楼</span><span>2004/07/21 02:13pm</span></div><div class="pc">谢谢各位！以后可能还有请教各位的时候....</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>mildseven</b><span class="role rz">认证会员</span></div><div class="ut">Diablo II Hardcore</div><div class="av"><img src="../avatars/6d696c64736576656e.gif" alt="" width="100" height="120"></div><div class="rk"><img src="../assets/img/pips/pips7.gif" alt="">等级: 精灵使</div><div class="in">发帖: <b>3627</b> 篇<br>注册: 2004/06/21</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#5 楼</span><span>2004/07/21 06:54pm</span></div><div class="pc"><div class="quote"><b>下面引用由<u>737daisy</u>在 <i>2004/07/21 02:13pm</i> 发表的内容：</b><br>
+谢谢各位！以后可能还有请教各位的时候....</div><br>
+欢迎~<br>
+这除了我以外都是牛人的说!</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">向钱走.......打死不回头.... <br>日ban夜ban，blizzard疯了。。。。</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>737daisy</b></div><div class="av"><img src="../avatars/3733376461697379.jpg" alt="" width="80" height="80"></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>25</b> 篇<br>注册: 2004/05/06</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#6 楼</span><span>2004/07/21 07:25pm</span></div><div class="pc">谢谢大家的热情 ：） 我本来还以为没人理我呢....哦！今天是mildseven你的生日啊！！happy birthday!!</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>爱因多纳</b><span class="role rz">认证会员</span></div><div class="ut">县长</div><div class="av"><img src="../avatars/b0aed2f2b6e0c4c9.jpg" alt="" width="100" height="120"></div><div class="rk"><img src="../assets/img/pips/pips5.gif" alt="">等级: 光明使者</div><div class="in">发帖: <b>1271</b> 篇<br>注册: 2004/04/19</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#7 楼</span><span>2004/07/21 11:20pm</span></div><div class="pc">737这问题描述的.....有个性.....这个mm有前途</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://us.f2.yahoofs.com/users/415bd4f7za5777629/3a6c/__sr_/86d4.jpg?phJMOnBBnQ4dxATo" class="ext" loading="lazy" referrerpolicy="no-referrer"> <br>　　　　　　　　  <br></div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>爱因多纳</b><span class="role rz">认证会员</span></div><div class="ut">县长</div><div class="av"><img src="../avatars/b0aed2f2b6e0c4c9.jpg" alt="" width="100" height="120"></div><div class="rk"><img src="../assets/img/pips/pips5.gif" alt="">等级: 光明使者</div><div class="in">发帖: <b>1271</b> 篇<br>注册: 2004/04/19</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#8 楼</span><span>2004/07/21 11:21pm</span></div><div class="pc"><div class="quote"><b>下面引用由<u>737daisy</u>在 <i>2004/07/21 07:25pm</i> 发表的内容：</b><br>
+谢谢大家的热情 ：） 我本来还以为没人理我呢....哦！今天是mildseven你的生日啊！！happy birthday!!</div><br>
+哎呀...这马屁拍的..........</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://us.f2.yahoofs.com/users/415bd4f7za5777629/3a6c/__sr_/86d4.jpg?phJMOnBBnQ4dxATo" class="ext" loading="lazy" referrerpolicy="no-referrer"> <br>　　　　　　　　  <br></div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>737daisy</b></div><div class="av"><img src="../avatars/3733376461697379.jpg" alt="" width="80" height="80"></div><div class="rk">等级: 小鬼</div><div class="in">发帖: <b>25</b> 篇<br>注册: 2004/05/06</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#9 楼</span><span>2004/07/21 11:23pm</span></div><div class="pc"><div class="quote"><b>下面引用由<u>爱因多纳</u>在 <i>2004/07/21 11:20pm</i> 发表的内容：</b><br>
+737这问题描述的.....有个性.....这个mm有前途</div><br>
+你咋就知道我是mm呢？哈哈</div></td></tr></table><table class="postbox alt"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>mildseven</b><span class="role rz">认证会员</span></div><div class="ut">Diablo II Hardcore</div><div class="av"><img src="../avatars/6d696c64736576656e.gif" alt="" width="100" height="120"></div><div class="rk"><img src="../assets/img/pips/pips7.gif" alt="">等级: 精灵使</div><div class="in">发帖: <b>3627</b> 篇<br>注册: 2004/06/21</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#10 楼</span><span>2004/07/21 11:28pm</span></div><div class="pc"><div class="quote"><b>下面引用由<u>737daisy</u>在 <i>2004/07/21 07:25pm</i> 发表的内容：</b><br>
+谢谢大家的热情 ：） 我本来还以为没人理我呢....哦！今天是mildseven你的生日啊！！happy birthday!!</div><br>
+多谢多谢~~还好在23:40看到了,晚了就不礼貌了~多谢多谢</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt="">向钱走.......打死不回头.... <br>日ban夜ban，blizzard疯了。。。。</div></td></tr></table><table class="postbox"><tr><td class="au" data-pagefind-ignore><div class="nm"><b>fanxueyan</b><span class="role rz">认证会员</span></div><div class="av"><img src="../avatars/66616e78756579616e.jpg" alt="" width="100" height="102"></div><div class="rk"><img src="../assets/img/pips/pips3.gif" alt="">等级: 大仙</div><div class="in">发帖: <b>120</b> 篇<br>注册: 2004/04/27</div></td><td class="bd"><div class="phead" data-pagefind-ignore><span class="fl">#11 楼</span><span>2004/07/22 02:46pm</span></div><div class="pc"><div class="quote"><b>下面引用由<u>737daisy</u>在 <i>2004/07/21 11:23pm</i> 发表的内容：</b><br>
+你咋就知道我是mm呢？哈哈</div><br>
+see your name, daisy</div><div class="sig" data-pagefind-ignore><img class="sep" src="../assets/img/site/signature.gif" alt=""><img src="http://www.danasoft.com/sig/xyfan.jpg" class="ext" loading="lazy" referrerpolicy="no-referrer"></div></td></tr></table></div><div class="tnav"><a href="../f4/t93.html">← 上一主题: [求助]Mp3</a><a href="../f4/t83.html">下一主题: [转帖]终于找到了那个秒12345的YY贴 →</a></div>
+</div>
+<footer class="foot">由 2005-08-25 的 LeoBBS 备份生成 · 5798 个主题 · 150755 篇帖子<br>只读存档，不能注册、登录或发帖 · 原论坛程序 LeoBBS X © 雷傲科技</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
