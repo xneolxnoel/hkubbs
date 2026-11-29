@@ -2,38 +2,42 @@
 (function () {
   'use strict';
 
-  // External images: load on click; if the host is gone, point at the Internet Archive.
-  function extClick(e) {
-    var a = e.target.closest && e.target.closest('.extimg > a');
-    if (!a) return;
-    var box = a.parentNode, url = box.getAttribute('data-url');
-    e.preventDefault();
-    loadExt(box, url);
-  }
+  var TIMEOUT_MS = 15000;
 
+  // External images: load on click.  The 2005 image hosts are mostly gone; some of them
+  // never answer at all, so give up after TIMEOUT_MS and point at the Internet Archive.
   function loadExt(box, url) {
     if (box.getAttribute('data-state')) return;
-    var a = box.querySelector('a'), note = box.querySelector('i');
+    var a = box.querySelector('a'), note = box.querySelector('i'), img = new Image(), done = false;
     box.setAttribute('data-state', 'loading');
     a.textContent = '正在加载…';
-    var img = new Image();
-    img.referrerPolicy = 'no-referrer';
-    img.alt = url;
-    img.onload = function () {
-      box.removeAttribute('data-state');
-      box.innerHTML = '';
-      var link = document.createElement('a');
-      link.href = url; link.target = '_blank'; link.rel = 'noopener';
-      link.appendChild(img);
-      box.appendChild(link);
-    };
-    img.onerror = function () {
+
+    function fail() {
+      if (done) return;
+      done = true;
       box.removeAttribute('data-state');
       box.classList.add('dead');
       a.textContent = '图片已失效';
       a.href = 'https://web.archive.org/web/2010/' + url;
       if (note) note.textContent = '在 Internet Archive 中查找';
+    }
+
+    img.referrerPolicy = 'no-referrer';
+    img.alt = url;
+    img.onload = function () {
+      if (done) return;
+      done = true;
+      box.removeAttribute('data-state');
+      box.innerHTML = '';
+      var link = document.createElement('a');
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.appendChild(img);
+      box.appendChild(link);
     };
+    img.onerror = fail;
+    setTimeout(fail, TIMEOUT_MS);
     img.src = url;
   }
 
@@ -56,10 +60,14 @@
   }
 
   document.addEventListener('click', function (e) {
-    extClick(e);
+    var a = e.target.closest && e.target.closest('.extimg > a');
+    if (a) {
+      e.preventDefault();
+      loadExt(a.parentNode, a.parentNode.getAttribute('data-url'));
+      return;
+    }
     jump(e);
-    var all = e.target.closest && e.target.closest('.tools button.loadall');
-    if (all) {
+    if (e.target.closest && e.target.closest('.tools button.loadall')) {
       var boxes = document.querySelectorAll('.extimg:not([data-state]):not(.dead)');
       for (var i = 0; i < boxes.length; i++) loadExt(boxes[i], boxes[i].getAttribute('data-url'));
     }
